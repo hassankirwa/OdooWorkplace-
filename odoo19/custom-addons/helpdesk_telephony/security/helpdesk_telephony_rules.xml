@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_helpdesk_telephony_provider_company" model="ir.rule">
+        <field name="name">Telephony Provider: Allowed Companies</field>
+        <field name="model_id" ref="model_helpdesk_telephony_provider"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

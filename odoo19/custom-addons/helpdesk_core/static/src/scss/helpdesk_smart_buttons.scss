@@ -1,0 +1,103 @@
+/* Helpdesk smart-button overflow fix (Odoo 19).
+ *
+ * Vendor helpdesk.css adds padding and large fonts inside .oe_stat_button,
+ * while Odoo 19 uses a fixed button-box height. That combination clips the
+ * top label lines. Keep the vendor addon untouched; override here.
+ */
+
+.o-form-buttonbox .oe_stat_button,
+.oe_button_box .oe_stat_button {
+    height: auto;
+    min-height: 3rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    align-items: center;
+    overflow: visible;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_info,
+.oe_button_box .oe_stat_button .o_stat_info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.1rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_text,
+.oe_button_box .oe_stat_button .o_stat_text {
+    font-size: 0.75rem;
+    line-height: 1.15;
+    margin-top: 0;
+    margin-bottom: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    -webkit-box-orient: unset;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_value,
+.oe_button_box .oe_stat_button .o_stat_value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.15;
+    width: 100%;
+    min-width: 0;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_value .o_field_statinfo,
+.oe_button_box .oe_stat_button .o_stat_value .o_field_statinfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.05rem;
+    width: 100%;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_value .o_field_statinfo .o_stat_value,
+.oe_button_box .oe_stat_button .o_stat_value .o_field_statinfo .o_stat_value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_value .o_field_statinfo .o_stat_text,
+.oe_button_box .oe_stat_button .o_stat_value .o_field_statinfo .o_stat_text {
+    font-size: 0.7rem;
+    line-height: 1.1;
+    margin-top: 0;
+    opacity: 0.75;
+}
+
+@media (max-width: 1200px) {
+    .o-form-buttonbox .oe_stat_button,
+    .oe_button_box .oe_stat_button {
+        min-height: 2.75rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+
+    .o-form-buttonbox .oe_stat_button .o_stat_text,
+    .oe_button_box .oe_stat_button .o_stat_text {
+        font-size: 0.7rem;
+    }
+
+    .o-form-buttonbox .oe_stat_button .o_stat_value,
+    .oe_button_box .oe_stat_button .o_stat_value,
+    .o-form-buttonbox .oe_stat_button .o_stat_value .o_field_statinfo .o_stat_value,
+    .oe_button_box .oe_stat_button .o_stat_value .o_field_statinfo .o_stat_value {
+        font-size: 0.8rem;
+    }
+}

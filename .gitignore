@@ -1,0 +1,61 @@
+# Runtime / local-only
+**/.venv/
+**/data/
+**/logs/
+**/backups/
+**/*.pid
+**/odoo.pid
+**/filestore/
+**/.local/
+
+# Python / IDE
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Full Odoo server trees
+**/server/
+
+# Secrets
+**/config/odoo.conf
+**/*DEMO_USERS.md
+**/TECHSERVE_DEMO_USERS.md
+**/.env
+**/*.pem
+**/*.key
+**/scripts/setup_*demo_users.py
+**/scripts/setup_demo_users.py
+
+# Vendor purchased (do not redistribute)
+**/support_helpdesk_ticket/
+
+# Legacy Odoo trees — keep local only
+odoo17/
+odoo18/
+
+# Third-party / marketplace (large)
+**/muk_web_*/
+**/openeducat_*/
+**/dark_mode_knk/
+**/base_hospital_management/
+**/Purchases-Extended/
+
+# Large binaries / marketplace assets
+**/*.gif
+**/*.zip
+**/*.mp4
+**/*.webm
+**/static/description/**/*.png
+**/static/description/**/*.jpg
+**/static/description/**/*.jpeg
+**/static/description/**/*.webp
+
+# Test artifacts
+**/playwright-report/
+**/test-results/
+**/techserve_playwright*/

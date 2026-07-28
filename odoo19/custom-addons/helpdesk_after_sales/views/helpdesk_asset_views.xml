@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_customer_asset_list" model="ir.ui.view">
+        <field name="name">helpdesk.customer.asset.list</field>
+        <field name="model">helpdesk.customer.asset</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="warranty_status" widget="badge"/>
+                <field name="warranty_end"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_helpdesk_customer_asset_form" model="ir.ui.view">
+        <field name="name">helpdesk.customer.asset.form</field>
+        <field name="model">helpdesk.customer.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="sale_order_line_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="delivered_on"/>
+                            <field name="warranty_start"/>
+                            <field name="warranty_end"/>
+                            <field name="warranty_status" widget="badge"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tickets">
+                            <field name="ticket_ids" readonly="1">
+                                <list>
+                                    <field name="ticket_number"/>
+                                    <field name="name"/>
+                                    <field name="stage_id"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_helpdesk_customer_asset" model="ir.actions.act_window">
+        <field name="name">Customer Assets</field>
+        <field name="res_model">helpdesk.customer.asset</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_helpdesk_customer_asset"
+              name="Customer Assets"
+              parent="helpdesk_core.menu_helpdesk_operations"
+              action="action_helpdesk_customer_asset"
+              sequence="35"
+              groups="support_helpdesk_ticket.group_helpdesk_user"/>
+</odoo>

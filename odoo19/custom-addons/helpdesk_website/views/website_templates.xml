@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Replace default homepage content with TechServe Support Center hero -->
+    <template id="techserve_homepage" inherit_id="website.homepage" name="TechServe Homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure o_techserve_home">
+                <section class="o_techserve_hero">
+                    <div class="container o_techserve_hero_inner">
+                        <p class="o_techserve_brand">TechServe Kenya</p>
+                        <h1>Support that keeps your systems running</h1>
+                        <p class="o_techserve_lead">
+                            Tell us what broke. We turn it into a tracked helpdesk ticket and get an agent on it.
+                        </p>
+                        <div class="o_techserve_cta">
+                            <a href="/support/report" class="btn btn-primary btn-lg">Report a problem</a>
+                            <a href="/my/tickets" class="btn btn-outline-light btn-lg">My tickets</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>

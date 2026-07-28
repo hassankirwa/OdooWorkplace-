@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_telephony_provider_list" model="ir.ui.view">
+        <field name="name">helpdesk.telephony.provider.list</field>
+        <field name="model">helpdesk.telephony.provider</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="provider_type"/>
+                <field name="active"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_telephony_provider_form" model="ir.ui.view">
+        <field name="name">helpdesk.telephony.provider.form</field>
+        <field name="model">helpdesk.telephony.provider</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="code"/>
+                            <field name="provider_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="auto_link_open_ticket"/>
+                        </group>
+                        <group>
+                            <field name="webhook_secret" password="True"/>
+                            <field name="signature_header"/>
+                            <field name="click_to_call_url" placeholder="https://dialer.example/call?to={phone}"/>
+                        </group>
+                    </group>
+                    <group string="Webhook">
+                        <div class="text-muted">
+                            POST JSON to
+                            <code>/helpdesk/telephony/webhook/&lt;code&gt;</code>
+                            with header
+                            <code>X-Helpdesk-Signature: sha256=&lt;hmac&gt;</code>
+                            over the raw body.
+                        </div>
+                    </group>
+                    <group><field name="note"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_telephony_provider" model="ir.actions.act_window">
+        <field name="name">Telephony Providers</field>
+        <field name="res_model">helpdesk.telephony.provider</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_helpdesk_telephony_provider"
+              name="Telephony Providers"
+              parent="support_helpdesk_ticket.menu_helpdesk_configuration"
+              action="action_helpdesk_telephony_provider"
+              sequence="80"
+              groups="support_helpdesk_ticket.group_helpdesk_manager,helpdesk_core.group_helpdesk_administrator"/>
+</odoo>

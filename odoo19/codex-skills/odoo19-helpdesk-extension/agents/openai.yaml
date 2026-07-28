@@ -1,0 +1,4 @@
+interface:
+  display_name: "Odoo 19 Helpdesk Extension"
+  short_description: "Extend and harden Odoo 19 Community helpdesk"
+  default_prompt: "Use $odoo19-helpdesk-extension to plan or implement the next safe helpdesk extension phase."

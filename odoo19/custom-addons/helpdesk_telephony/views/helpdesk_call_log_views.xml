@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_call_log_form_telephony" model="ir.ui.view">
+        <field name="name">helpdesk.call.log.form.telephony</field>
+        <field name="model">helpdesk.call.log</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_call_log_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_click_to_call" type="object" string="Click to Call" class="btn-secondary"/>
+                <button name="action_link_suggested_open_ticket"
+                        type="object"
+                        string="Link Open Ticket"
+                        class="btn-secondary"
+                        invisible="ticket_id or open_ticket_count == 0"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Telephony Provider">
+                    <group>
+                        <field name="provider_id"/>
+                        <field name="external_call_id"/>
+                        <field name="recording_url" widget="url"/>
+                    </group>
+                    <group>
+                        <field name="caller_number"/>
+                        <field name="callee_number"/>
+                        <field name="duration_seconds"/>
+                        <field name="open_ticket_count" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_operations_calls" model="ir.actions.act_window">
+        <field name="name">Calls</field>
+        <field name="res_model">helpdesk.call.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help">Call logs including telephony webhook captures.</field>
+    </record>
+
+    <menuitem id="menu_helpdesk_operations_calls"
+              name="Calls"
+              parent="helpdesk_core.menu_helpdesk_operations"
+              action="action_helpdesk_operations_calls"
+              sequence="18"
+              groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+</odoo>

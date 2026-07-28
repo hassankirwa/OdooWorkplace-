@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form_field_service" model="ir.ui.view">
+        <field name="name">project.task.form.field.service</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_helpdesk_field_visit"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-truck"
+                        invisible="not helpdesk_field_visit_id">
+                    <span class="o_stat_text">Field Visit</span>
+                </button>
+                <field name="helpdesk_field_visit_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

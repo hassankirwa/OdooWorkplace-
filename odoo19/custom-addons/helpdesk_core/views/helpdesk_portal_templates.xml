@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Community-safe portal templates (vendor QWeb uses JS ternaries incompatible with Odoo 19) -->
+
+    <template id="portal_create_ticket_techserve" name="Create Ticket">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Report a problem</t>
+            <div class="o_portal_wrap container py-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h1 class="mb-0">Report a problem</h1>
+                    <a href="/my/tickets" class="btn btn-secondary">Back to Tickets</a>
+                </div>
+                <t t-if="error == 'required'">
+                    <div class="alert alert-warning">Please enter a subject and description.</div>
+                </t>
+                <form action="/my/tickets/create" method="post" enctype="multipart/form-data" class="o_techserve_ticket_form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Subject</label>
+                        <input type="text" name="name" id="name" class="form-control" required="required"/>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Describe the problem</label>
+                        <textarea name="description" id="description" class="form-control" rows="5" required="required"/>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3" t-if="categories">
+                            <label for="category_id" class="form-label">Category</label>
+                            <select name="category_id" id="category_id" class="form-select">
+                                <option value="">—</option>
+                                <t t-foreach="categories" t-as="category">
+                                    <option t-att-value="category.id" t-esc="category.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3" t-if="ticket_types">
+                            <label for="ticket_type_id" class="form-label">Type</label>
+                            <select name="ticket_type_id" id="ticket_type_id" class="form-select">
+                                <option value="">—</option>
+                                <t t-foreach="ticket_types" t-as="ticket_type">
+                                    <option t-att-value="ticket_type.id" t-esc="ticket_type.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="priority" class="form-label">Priority</label>
+                            <select name="priority" id="priority" class="form-select">
+                                <option value="0">Low</option>
+                                <option value="1" selected="selected">Medium</option>
+                                <option value="2">High</option>
+                                <option value="3">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="attachment" class="form-label">Attachments (optional)</label>
+                        <input type="file" name="attachment" id="attachment" class="form-control" multiple="multiple"/>
+                        <div class="form-text">PDF, images, CSV or text. Max 10 MB each.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit ticket</button>
+                    <a href="/my/tickets" class="btn btn-link">Cancel</a>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_tickets_techserve" name="My Tickets">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap container py-3">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h1 class="mb-0">My Tickets</h1>
+                    <a href="/my/tickets/new" class="btn btn-primary">Report a problem</a>
+                </div>
+                <t t-if="not tickets">
+                    <div class="alert alert-info mb-0">
+                        No tickets yet.
+                        <a href="/my/tickets/new">Report your first problem</a>.
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Number</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Priority</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="tickets" t-as="ticket">
+                                    <tr>
+                                        <td>
+                                            <a t-att-href="'/my/tickets/%s' % ticket.id">
+                                                <t t-esc="ticket.ticket_number or ticket.id"/>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a t-att-href="'/my/tickets/%s' % ticket.id" t-esc="ticket.name"/>
+                                        </td>
+                                        <td t-esc="state_labels.get(ticket.state, ticket.state)"/>
+                                        <td t-esc="priority_labels.get(ticket.priority, ticket.priority)"/>
+                                        <td t-esc="ticket.create_date" t-options="{'widget': 'datetime'}"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <t t-call="portal.pager"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_ticket_page_techserve" name="Ticket Detail">
+        <t t-call="portal.portal_layout">
+            <div class="o_portal_wrap container py-3">
+                <div class="mb-3">
+                    <a href="/my/tickets" class="btn btn-link px-0">← Back to tickets</a>
+                </div>
+                <h1 class="mb-1">
+                    <t t-esc="ticket.ticket_number or ticket.id"/> —
+                    <t t-esc="ticket.name"/>
+                </h1>
+                <div class="text-muted mb-3">
+                    Status: <t t-esc="state_labels.get(ticket.state, ticket.state)"/>
+                    · Priority: <t t-esc="priority_labels.get(ticket.priority, ticket.priority)"/>
+                </div>
+                <div class="mb-4">
+                    <h2 class="h5">Description</h2>
+                    <div t-out="ticket.description"/>
+                </div>
+                <div class="mb-4">
+                    <h2 class="h5">Conversation</h2>
+                    <t t-if="not portal_messages">
+                        <p class="text-muted">No public messages yet.</p>
+                    </t>
+                        <t t-foreach="portal_messages" t-as="message">
+                        <div class="mb-3 pb-2 border-bottom">
+                            <div class="fw-semibold">
+                                <t t-esc="message['author_name']"/>
+                                <small class="text-muted ms-2" t-esc="message['date']" t-options="{'widget': 'datetime'}"/>
+                            </div>
+                            <div t-out="message['body']"/>
+                        </div>
+                    </t>
+                </div>
+                <div class="mb-3">
+                    <h2 class="h5">Add a reply</h2>
+                    <form t-att-action="'/my/tickets/%s/comment' % ticket.id" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <textarea name="comment" class="form-control mb-2" rows="4" required="required" placeholder="Write your reply…"/>
+                        <input type="file" name="attachment" class="form-control mb-2" multiple="multiple"/>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_ticket_privacy_techserve" name="Ticket Privacy">
+        <t t-call="portal.portal_layout">
+            <div class="o_portal_wrap container py-3">
+                <h1 class="mb-3">Your helpdesk data</h1>
+                <t t-if="status == 'deleted'">
+                    <div class="alert alert-success">Your personal helpdesk data has been anonymized.</div>
+                </t>
+                <p>
+                    Account: <t t-esc="partner_name"/>
+                    <t t-if="partner_email"> (<t t-esc="partner_email"/>)</t>
+                </p>
+                <p>Visible tickets: <t t-esc="ticket_count"/></p>
+                <p>
+                    <a href="/my/tickets/privacy/export" class="btn btn-primary">Download my data (JSON)</a>
+                    <a href="/my/tickets" class="btn btn-secondary">Back to tickets</a>
+                </p>
+            </div>
+        </t>
+    </template>
+</odoo>

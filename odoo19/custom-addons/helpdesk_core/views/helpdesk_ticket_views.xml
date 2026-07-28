@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_core" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.core</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_form"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="replace">
+                <field name="state" invisible="1"/>
+                <field name="stage_id"
+                       widget="statusbar"
+                       options="{'clickable': true}"
+                       domain="['&amp;', ('company_id', 'in', [False, company_id]), '|', ('team_ids', '=', False), ('team_ids', 'in', [team_id])]"/>
+            </xpath>
+            <xpath expr="//field[@name='ticket_number']" position="before">
+                <field name="company_id" groups="base.group_multi_company"/>
+            </xpath>
+            <xpath expr="//field[@name='reference']" position="after">
+                <field name="external_reference"/>
+                <field name="contact_partner_id"/>
+                <field name="site_id"/>
+                <field name="asset_id"/>
+                <field name="impact"/>
+                <field name="urgency"/>
+                <field name="priority_label"/>
+                <field name="priority_override_reason"
+                       invisible="not priority_override_reason and not impact"/>
+                <field name="needs_field_visit"/>
+            </xpath>
+            <xpath expr="//field[@name='priority']" position="attributes">
+                <attribute name="string">Priority (P4–P1)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sla_response_deadline']" position="after">
+                <field name="sla_paused_at" readonly="1"/>
+                <field name="sla_paused_seconds" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="domain">[('company_id', '=', company_id)]</attribute>
+            </xpath>
+            <xpath expr="//page[@name='discuss']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Replace overflowing 3-line count smart buttons with Odoo-standard 2-line statinfo -->
+            <xpath expr="//div[@name='button_box']/button[@name='action_open_linked_records']" position="replace">
+                <button name="action_open_linked_records" type="object"
+                        class="oe_stat_button" icon="fa-link">
+                    <field name="model_link_count" widget="statinfo" string="Linked"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_view_status_history']" position="replace">
+                <button name="action_view_status_history" type="object"
+                        class="oe_stat_button" icon="fa-history">
+                    <field name="status_history_count" widget="statinfo" string="Status"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_view_assignment_history']" position="replace">
+                <button name="action_view_assignment_history" type="object"
+                        class="oe_stat_button" icon="fa-user">
+                    <field name="assignment_history_count" widget="statinfo" string="Assignments"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_view_notification_history']" position="replace">
+                <button name="action_view_notification_history" type="object"
+                        class="oe_stat_button" icon="fa-bell">
+                    <field name="notification_history_count" widget="statinfo" string="Notifications"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_view_reminders']" position="replace">
+                <button name="action_view_reminders" type="object"
+                        class="oe_stat_button" icon="fa-clock-o">
+                    <field name="pending_reminder_count" widget="statinfo" string="Reminders"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_list_core" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.list.core</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_tree"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="replace">
+                <field name="stage_id"/>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_kanban_core" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.kanban.core</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_kanban"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="default_group_by">stage_id</attribute>
+            </xpath>
+            <xpath expr="//kanban/field[@name='state']" position="after">
+                <field name="stage_id"/>
+                <field name="company_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_search_core" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.search.core</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_search"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="stage_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="waiting_customer"
+                        string="Waiting for Customer"
+                        domain="[('stage_id.waiting_reason', '=', 'customer')]"/>
+                <filter name="sla_at_risk"
+                        string="SLA At Risk"
+                        domain="['|', ('sla_response_status', '=', 'at_risk'), ('sla_resolution_status', '=', 'at_risk')]"/>
+                <filter name="sla_breached"
+                        string="SLA Breached"
+                        domain="['|', ('sla_response_status', '=', 'breached'), ('sla_resolution_status', '=', 'breached')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

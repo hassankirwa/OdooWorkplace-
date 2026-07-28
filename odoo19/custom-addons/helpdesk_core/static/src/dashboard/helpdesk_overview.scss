@@ -1,0 +1,52 @@
+.o_helpdesk_overview {
+    .o_helpdesk_kpi_card {
+        background: #fff;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        min-height: 5.5rem;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0.35rem 0.85rem rgba(0, 0, 0, 0.08) !important;
+        }
+
+        &.o_helpdesk_kpi_primary {
+            border-left: 4px solid #0d6efd !important;
+        }
+        &.o_helpdesk_kpi_info {
+            border-left: 4px solid #0dcaf0 !important;
+        }
+        &.o_helpdesk_kpi_warning {
+            border-left: 4px solid #ffc107 !important;
+        }
+        &.o_helpdesk_kpi_danger {
+            border-left: 4px solid #dc3545 !important;
+        }
+        &.o_helpdesk_kpi_secondary {
+            border-left: 4px solid #6c757d !important;
+        }
+    }
+
+    .o_helpdesk_chart_wrap {
+        position: relative;
+        height: 260px;
+    }
+
+    .o_helpdesk_chart_wrap_wide {
+        height: 280px;
+    }
+
+    .o_helpdesk_overview_panel {
+        border: 1px solid var(--border-color, #dee2e6);
+        box-shadow: none;
+    }
+
+    .o_helpdesk_work_queue tbody tr:hover {
+        background: rgba(13, 110, 253, 0.06);
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+}

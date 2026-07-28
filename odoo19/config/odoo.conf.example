@@ -1,0 +1,17 @@
+[options]
+admin_passwd = CHANGE_ME
+db_host = 127.0.0.1
+db_port = 5433
+db_user = odoo
+db_password = CHANGE_ME
+dbfilter = ^odoo19.*$
+addons_path = C:/Users/hassan.kirwa/OdooWorkplace/odoo19/server/addons,C:/Users/hassan.kirwa/OdooWorkplace/odoo19/server/odoo/addons,C:/Users/hassan.kirwa/OdooWorkplace/odoo19/custom-addons
+data_dir = C:/Users/hassan.kirwa/OdooWorkplace/odoo19/data
+http_interface = 127.0.0.1
+http_port = 8071
+gevent_port = 8074
+workers = 0
+list_db = True
+proxy_mode = False
+logfile = C:/Users/hassan.kirwa/OdooWorkplace/odoo19/logs/odoo.log
+log_level = info

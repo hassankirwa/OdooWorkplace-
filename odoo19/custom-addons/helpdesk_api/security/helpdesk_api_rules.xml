@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="helpdesk_core.group_helpdesk_api" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('support_helpdesk_ticket.group_helpdesk_user'))]"/>
+    </record>
+
+    <record id="rule_helpdesk_api_idempotency_user" model="ir.rule">
+        <field name="name">API Idempotency: own keys</field>
+        <field name="model_id" ref="model_helpdesk_api_idempotency"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('helpdesk_core.group_helpdesk_api'))]"/>
+    </record>
+    <record id="rule_helpdesk_api_idempotency_company" model="ir.rule">
+        <field name="name">API Idempotency: company</field>
+        <field name="model_id" ref="model_helpdesk_api_idempotency"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_helpdesk_api_request_log_company" model="ir.rule">
+        <field name="name">API Request Log: company</field>
+        <field name="model_id" ref="model_helpdesk_api_request_log"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_helpdesk_api_webhook_company" model="ir.rule">
+        <field name="name">API Webhook: company</field>
+        <field name="model_id" ref="model_helpdesk_api_webhook"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_helpdesk_api_webhook_delivery_company" model="ir.rule">
+        <field name="name">API Webhook Delivery: company</field>
+        <field name="model_id" ref="model_helpdesk_api_webhook_delivery"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

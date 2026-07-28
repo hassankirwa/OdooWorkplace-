@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_helpdesk_ai_provider_user,helpdesk.ai.provider user,model_helpdesk_ai_provider,support_helpdesk_ticket.group_helpdesk_user,1,0,0,0
+access_helpdesk_ai_provider_manager,helpdesk.ai.provider manager,model_helpdesk_ai_provider,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_helpdesk_ai_provider_admin,helpdesk.ai.provider admin,model_helpdesk_ai_provider,helpdesk_core.group_helpdesk_administrator,1,1,1,1
+access_helpdesk_ai_request_user,helpdesk.ai.request user,model_helpdesk_ai_request,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_helpdesk_ai_request_agent,helpdesk.ai.request agent,model_helpdesk_ai_request,support_helpdesk_ticket.group_helpdesk_agent,1,1,1,0
+access_helpdesk_ai_request_manager,helpdesk.ai.request manager,model_helpdesk_ai_request,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_helpdesk_ai_suggestion_user,helpdesk.ai.suggestion user,model_helpdesk_ai_suggestion,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_helpdesk_ai_suggestion_agent,helpdesk.ai.suggestion agent,model_helpdesk_ai_suggestion,support_helpdesk_ticket.group_helpdesk_agent,1,1,1,0
+access_helpdesk_ai_suggestion_manager,helpdesk.ai.suggestion manager,model_helpdesk_ai_suggestion,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1

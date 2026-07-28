@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_timesheet" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.timesheet</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_start_timer" string="Start Timer" type="object" class="oe_highlight" invisible="active_timer_id"/>
+                <button name="action_stop_timer" string="Stop Timer" type="object" class="btn-secondary" invisible="not active_timer_id"/>
+                <field name="active_timer_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_timesheets" type="object" class="oe_stat_button" icon="fa-clock-o">
+                    <field name="timesheet_hours" widget="statinfo" string="Hours"/>
+                </button>
+                <button name="action_view_task" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not task_id">
+                    <span class="o_stat_text">Support Task</span>
+                </button>
+                <button name="action_create_task" type="object" class="oe_stat_button" icon="fa-plus" invisible="task_id">
+                    <span class="o_stat_text">Create Task</span>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Work &amp; Time" name="work_time">
+                    <group>
+                        <group>
+                            <field name="entitlement_id"/>
+                            <field name="project_id"/>
+                            <field name="task_id"/>
+                            <field name="billable"/>
+                        </group>
+                        <group>
+                            <field name="sale_order_id"/>
+                            <field name="sale_order_line_id"/>
+                            <field name="timesheet_hours" readonly="1"/>
+                            <field name="billable_hours" readonly="1"/>
+                            <field name="prepaid_hours_remaining" readonly="1"/>
+                            <field name="contract_expiry_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="timesheet_line_ids"
+                           context="{'default_helpdesk_ticket_id': id, 'default_project_id': project_id, 'default_task_id': task_id, 'default_helpdesk_billable': billable}">
+                        <list editable="bottom">
+                            <field name="date"/>
+                            <field name="employee_id"/>
+                            <field name="name"/>
+                            <field name="unit_amount" widget="float_time"/>
+                            <field name="helpdesk_billable"/>
+                            <field name="so_line" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_type_form_core" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.type.form.core</field>
+        <field name="model">helpdesk.ticket.type</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_priority']" position="after">
+                <field name="code"/>
+                <field name="allow_field_work"/>
+                <field name="billing_expected"/>
+                <field name="approval_required"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

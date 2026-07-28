@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_livechat_session_list" model="ir.ui.view">
+        <field name="name">discuss.channel.list.helpdesk.livechat</field>
+        <field name="model">discuss.channel</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="livechat_channel_id"/>
+                <field name="livechat_operator_id"/>
+                <field name="livechat_end_dt"/>
+                <field name="helpdesk_ticket_id"/>
+                <field name="livechat_source_url" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_livechat_session_form" model="ir.ui.view">
+        <field name="name">discuss.channel.form.helpdesk.livechat</field>
+        <field name="model">discuss.channel</field>
+        <field name="arch" type="xml">
+            <form string="Live Chat Session">
+                <header>
+                    <button name="action_create_helpdesk_ticket"
+                            type="object"
+                            string="Create Ticket"
+                            class="oe_highlight"
+                            invisible="helpdesk_ticket_id"
+                            groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+                    <button name="action_view_helpdesk_ticket"
+                            type="object"
+                            string="Open Ticket"
+                            class="btn-secondary"
+                            invisible="not helpdesk_ticket_id"
+                            groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="channel_type" invisible="1"/>
+                            <field name="livechat_channel_id"/>
+                            <field name="livechat_operator_id"/>
+                            <field name="livechat_end_dt"/>
+                        </group>
+                        <group>
+                            <field name="helpdesk_ticket_id" readonly="1"/>
+                            <field name="livechat_source_url"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_livechat_session_search" model="ir.ui.view">
+        <field name="name">discuss.channel.search.helpdesk.livechat</field>
+        <field name="model">discuss.channel</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="helpdesk_ticket_id"/>
+                <filter string="Open Sessions" name="open" domain="[('livechat_end_dt', '=', False)]"/>
+                <filter string="Ended" name="ended" domain="[('livechat_end_dt', '!=', False)]"/>
+                <filter string="No Ticket" name="no_ticket" domain="[('helpdesk_ticket_id', '=', False)]"/>
+                <filter string="Has Ticket" name="has_ticket" domain="[('helpdesk_ticket_id', '!=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_livechat_sessions" model="ir.actions.act_window">
+        <field name="name">Live Chats</field>
+        <field name="res_model">discuss.channel</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('channel_type', '=', 'livechat')]</field>
+        <field name="context">{'search_default_no_ticket': 1}</field>
+        <field name="search_view_id" ref="view_helpdesk_livechat_session_search"/>
+        <field name="help">Live chat sessions that can be converted into helpdesk tickets.</field>
+    </record>
+
+    <record id="action_helpdesk_livechat_sessions_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_helpdesk_livechat_session_list"/>
+        <field name="act_window_id" ref="action_helpdesk_livechat_sessions"/>
+    </record>
+    <record id="action_helpdesk_livechat_sessions_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_helpdesk_livechat_session_form"/>
+        <field name="act_window_id" ref="action_helpdesk_livechat_sessions"/>
+    </record>
+
+    <menuitem id="menu_helpdesk_livechat_sessions"
+              name="Live Chats"
+              parent="helpdesk_core.menu_helpdesk_operations"
+              action="action_helpdesk_livechat_sessions"
+              sequence="15"
+              groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+</odoo>

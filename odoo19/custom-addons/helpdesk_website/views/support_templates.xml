@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="support_center" name="Support Center">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_techserve_support">
+                <section class="o_techserve_hero o_techserve_hero--compact">
+                    <div class="container o_techserve_hero_inner">
+                        <p class="o_techserve_brand">TechServe Kenya</p>
+                        <h1>Support Center</h1>
+                        <p class="o_techserve_lead">
+                            Raise a problem in under a minute. Existing customers can also track open tickets.
+                        </p>
+                        <div class="o_techserve_cta">
+                            <a href="/support/report" class="btn btn-primary btn-lg">Report a problem</a>
+                            <a href="/my/tickets" class="btn btn-outline-light btn-lg">My tickets</a>
+                            <a href="/web/login" class="btn btn-link text-white">Sign in</a>
+                        </div>
+                    </div>
+                </section>
+                <section class="container py-5">
+                    <h2 class="h4 mb-3">How it works</h2>
+                    <ol class="o_techserve_steps">
+                        <li>Describe the issue (and attach a screenshot if you have one).</li>
+                        <li>We create a helpdesk ticket and email you the reference.</li>
+                        <li>Agents pick it up; reply anytime from My tickets after you sign in.</li>
+                    </ol>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="support_report" name="Report a Problem">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_techserve_support container py-4">
+                <p class="o_techserve_brand text-dark mb-1">TechServe Kenya</p>
+                <h1 class="mb-2">Report a problem</h1>
+                <p class="text-muted mb-4">
+                    Guests can submit without an account. Signed-in customers are sent to their portal form.
+                </p>
+
+                <t t-if="error.get('rate')">
+                    <div class="alert alert-warning" t-esc="error.get('rate')"/>
+                </t>
+
+                <form action="/support/report" method="post" enctype="multipart/form-data" class="o_techserve_ticket_form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <!-- Honeypot -->
+                    <div class="o_techserve_hp" aria-hidden="true">
+                        <label for="company_url">Company website</label>
+                        <input type="text" name="company_url" id="company_url" tabindex="-1" autocomplete="off"/>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="customer_name">Your name</label>
+                            <input type="text" class="form-control" name="customer_name" id="customer_name"
+                                   t-att-value="post.get('customer_name')" required="required"/>
+                            <div t-if="error.get('customer_name')" class="text-danger small" t-esc="error.get('customer_name')"/>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="customer_email">Email</label>
+                            <input type="email" class="form-control" name="customer_email" id="customer_email"
+                                   t-att-value="post.get('customer_email')" required="required"/>
+                            <div t-if="error.get('customer_email')" class="text-danger small" t-esc="error.get('customer_email')"/>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="customer_phone">Phone (optional)</label>
+                        <input type="text" class="form-control" name="customer_phone" id="customer_phone"
+                               t-att-value="post.get('customer_phone')"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Subject</label>
+                        <input type="text" class="form-control" name="name" id="name"
+                               t-att-value="post.get('name')" required="required"/>
+                        <div t-if="error.get('name')" class="text-danger small" t-esc="error.get('name')"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="description">What went wrong?</label>
+                        <textarea class="form-control" name="description" id="description" rows="5" required="required"><t t-esc="post.get('description') or ''"/></textarea>
+                        <div t-if="error.get('description')" class="text-danger small" t-esc="error.get('description')"/>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3" t-if="categories">
+                            <label class="form-label" for="category_id">Category</label>
+                            <select class="form-select" name="category_id" id="category_id">
+                                <option value="">—</option>
+                                <t t-foreach="categories" t-as="category">
+                                    <option t-att-value="category.id" t-esc="category.name"
+                                            t-att-selected="str(category.id) == str(post.get('category_id') or '')"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="priority">Priority</label>
+                            <select class="form-select" name="priority" id="priority">
+                                <option value="0">Low</option>
+                                <option value="1" selected="selected">Medium</option>
+                                <option value="2">High</option>
+                                <option value="3">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="attachment">Attachments (optional)</label>
+                        <input type="file" class="form-control" name="attachment" id="attachment" multiple="multiple"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Submit ticket</button>
+                    <a href="/support" class="btn btn-link">Cancel</a>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="support_confirm" name="Ticket Received">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_techserve_support container py-5">
+                <p class="o_techserve_brand text-dark">TechServe Kenya</p>
+                <h1 class="mb-3">We received your request</h1>
+                <t t-if="ticket_number and ticket_number != 'QUEUED'">
+                    <p class="lead">Your ticket reference is <strong t-esc="ticket_number"/>.</p>
+                </t>
+                <t t-else="">
+                    <p class="lead">Thanks — our team will follow up by email.</p>
+                </t>
+                <p class="text-muted">
+                    Sign in to track replies, or report another problem anytime.
+                </p>
+                <div class="o_techserve_cta mt-3">
+                    <a href="/web/login" class="btn btn-primary">Sign in</a>
+                    <a href="/my/tickets" class="btn btn-secondary">My tickets</a>
+                    <a href="/support/report" class="btn btn-link">Report another problem</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_knowledge_article_form_ext" model="ir.ui.view">
+        <field name="name">helpdesk.knowledge.article.form.ext</field>
+        <field name="model">helpdesk.knowledge.article</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_knowledge_article_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mark_reviewed"
+                        string="Mark Reviewed"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="review_state == 'current' and state != 'published'"/>
+            </xpath>
+            <xpath expr="//field[@name='is_faq']" position="after">
+                <field name="internal_only"/>
+                <field name="ticket_type_ids" widget="many2many_tags"/>
+                <field name="product_ids" widget="many2many_tags"/>
+            </xpath>
+            <xpath expr="//field[@name='version']" position="after">
+                <field name="review_state" widget="badge"/>
+                <field name="next_review_date"/>
+                <field name="expiry_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_knowledge_article_list_ext" model="ir.ui.view">
+        <field name="name">helpdesk.knowledge.article.list.ext</field>
+        <field name="model">helpdesk.knowledge.article</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_knowledge_article_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="review_state" widget="badge" optional="show"/>
+                <field name="next_review_date" optional="hide"/>
+                <field name="expiry_date" optional="hide"/>
+                <field name="internal_only" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_knowledge_article_search_ext" model="ir.ui.view">
+        <field name="name">helpdesk.knowledge.article.search.ext</field>
+        <field name="model">helpdesk.knowledge.article</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_knowledge_article_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Review Due" name="review_due" domain="[('review_state', '=', 'due')]"/>
+                <filter string="Expired" name="expired" domain="[('review_state', '=', 'expired')]"/>
+                <filter string="Internal Only" name="internal" domain="[('internal_only', '=', True)]"/>
+                <filter string="Customer Visible" name="customer_visible" domain="[('internal_only', '=', False), ('review_state', '!=', 'expired')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

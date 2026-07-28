@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_helpdesk_team_leader" model="res.groups">
+        <field name="name">Helpdesk Team Leader</field>
+        <field name="comment">Manage tickets for teams they lead.</field>
+        <field name="implied_ids" eval="[(4, ref('support_helpdesk_ticket.group_helpdesk_agent'))]"/>
+    </record>
+
+    <record id="group_helpdesk_billing" model="res.groups">
+        <field name="name">Helpdesk Billing Officer</field>
+        <field name="comment">Manage approved support billing operations.</field>
+        <field name="implied_ids" eval="[(4, ref('support_helpdesk_ticket.group_helpdesk_user'))]"/>
+    </record>
+
+    <record id="group_helpdesk_api" model="res.groups">
+        <field name="name">Helpdesk API User</field>
+        <field name="comment">Use versioned Helpdesk API operations.</field>
+    </record>
+
+    <record id="group_helpdesk_administrator" model="res.groups">
+        <field name="name">Helpdesk Administrator</field>
+        <field name="comment">Configure and administer all Helpdesk extensions.</field>
+        <field name="implied_ids" eval="[(4, ref('support_helpdesk_ticket.group_helpdesk_manager'))]"/>
+    </record>
+</odoo>

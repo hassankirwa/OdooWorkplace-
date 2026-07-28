@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_helpdesk_asset_company" model="ir.rule">
+        <field name="name">Customer Asset: Allowed Companies</field>
+        <field name="model_id" ref="model_helpdesk_customer_asset"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_helpdesk_return_company" model="ir.rule">
+        <field name="name">Return Request: Allowed Companies</field>
+        <field name="model_id" ref="model_helpdesk_return_request"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_helpdesk_return_line_company" model="ir.rule">
+        <field name="name">Return Line: Allowed Companies</field>
+        <field name="model_id" ref="model_helpdesk_return_request_line"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_entitlement_list" model="ir.ui.view">
+        <field name="name">helpdesk.support.entitlement.list</field>
+        <field name="model">helpdesk.support.entitlement</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="remaining_hours &lt; 0"
+                  decoration-warning="remaining_hours &gt;= 0 and remaining_hours &lt;= prepaid_hours * 0.1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="state"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="prepaid_hours"/>
+                <field name="consumed_hours"/>
+                <field name="remaining_hours"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_helpdesk_entitlement_form" model="ir.ui.view">
+        <field name="name">helpdesk.support.entitlement.form</field>
+        <field name="model">helpdesk.support.entitlement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" string="Activate" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ['cancelled', 'expired']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="prepaid_hours"/>
+                            <field name="consumed_hours" readonly="1"/>
+                            <field name="remaining_hours" readonly="1"/>
+                            <field name="allow_overage"/>
+                        </group>
+                    </group>
+                    <group string="Delivery and Billing">
+                        <field name="project_id"/>
+                        <field name="sale_order_id"/>
+                        <field name="sale_order_line_id"/>
+                    </group>
+                    <field name="ticket_ids" readonly="1">
+                        <list>
+                            <field name="ticket_number"/>
+                            <field name="name"/>
+                            <field name="stage_id"/>
+                            <field name="billable_hours"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_helpdesk_entitlement" model="ir.actions.act_window">
+        <field name="name">Support Entitlements</field>
+        <field name="res_model">helpdesk.support.entitlement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_helpdesk_entitlement"
+              name="Support Entitlements"
+              parent="support_helpdesk_ticket.menu_helpdesk_configuration"
+              action="action_helpdesk_entitlement"
+              sequence="65"
+              groups="helpdesk_core.group_helpdesk_billing,support_helpdesk_ticket.group_helpdesk_manager"/>
+</odoo>

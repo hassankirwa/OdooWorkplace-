@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_helpdesk_telephony_provider_user,helpdesk.telephony.provider user,model_helpdesk_telephony_provider,support_helpdesk_ticket.group_helpdesk_user,1,0,0,0
+access_helpdesk_telephony_provider_manager,helpdesk.telephony.provider manager,model_helpdesk_telephony_provider,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_helpdesk_telephony_provider_admin,helpdesk.telephony.provider admin,model_helpdesk_telephony_provider,helpdesk_core.group_helpdesk_administrator,1,1,1,1

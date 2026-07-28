@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_helpdesk_asset_user,helpdesk.customer.asset user,model_helpdesk_customer_asset,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_helpdesk_asset_manager,helpdesk.customer.asset manager,model_helpdesk_customer_asset,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_helpdesk_return_user,helpdesk.return.request user,model_helpdesk_return_request,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_helpdesk_return_manager,helpdesk.return.request manager,model_helpdesk_return_request,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_helpdesk_return_line_user,helpdesk.return.request.line user,model_helpdesk_return_request_line,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_helpdesk_return_line_manager,helpdesk.return.request.line manager,model_helpdesk_return_request_line,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1

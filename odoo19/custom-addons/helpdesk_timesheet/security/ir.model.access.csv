@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_helpdesk_entitlement_user,helpdesk.support.entitlement.user,model_helpdesk_support_entitlement,support_helpdesk_ticket.group_helpdesk_user,1,0,0,0
+access_helpdesk_entitlement_billing,helpdesk.support.entitlement.billing,model_helpdesk_support_entitlement,helpdesk_core.group_helpdesk_billing,1,1,1,0
+access_helpdesk_entitlement_manager,helpdesk.support.entitlement.manager,model_helpdesk_support_entitlement,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_helpdesk_timer_user,helpdesk.ticket.timer.user,model_helpdesk_ticket_timer,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_helpdesk_timer_manager,helpdesk.ticket.timer.manager,model_helpdesk_ticket_timer,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1

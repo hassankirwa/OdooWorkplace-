@@ -1,0 +1,91 @@
+/* TechServe Kenya — Support Center frontend */
+
+.o_techserve_home,
+.o_techserve_support {
+    --ts-ink: #0f2a24;
+    --ts-leaf: #1f6b4f;
+    --ts-sun: #e8b84a;
+    --ts-mist: #e7f0eb;
+    --ts-hero: linear-gradient(135deg, #0f2a24 0%, #1f6b4f 55%, #2a8f6a 100%);
+}
+
+.o_techserve_brand {
+    font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    color: var(--ts-sun);
+}
+
+.o_techserve_hero {
+    background: var(--ts-hero);
+    color: #f7fbf9;
+    min-height: 72vh;
+    display: flex;
+    align-items: center;
+}
+
+.o_techserve_hero--compact {
+    min-height: 42vh;
+}
+
+.o_techserve_hero_inner {
+    padding: 4rem 0;
+    max-width: 44rem;
+}
+
+.o_techserve_hero h1 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.o_techserve_lead {
+    font-size: 1.15rem;
+    opacity: 0.92;
+    margin-bottom: 1.75rem;
+    max-width: 36rem;
+}
+
+.o_techserve_cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.o_techserve_cta .btn-primary {
+    background: var(--ts-sun);
+    border-color: var(--ts-sun);
+    color: var(--ts-ink);
+    font-weight: 600;
+}
+
+.o_techserve_cta .btn-primary:hover {
+    filter: brightness(1.05);
+}
+
+.o_techserve_steps {
+    max-width: 36rem;
+    padding-left: 1.2rem;
+}
+
+.o_techserve_steps li {
+    margin-bottom: 0.65rem;
+}
+
+.o_techserve_hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.o_techserve_ticket_form {
+    max-width: 40rem;
+}

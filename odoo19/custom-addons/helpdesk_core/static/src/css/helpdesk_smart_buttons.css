@@ -1,0 +1,59 @@
+/* Force helpdesk ticket smart-buttons to fit Odoo 19 button-box height.
+ * Count buttons previously used a 3-line custom markup that overflowed the
+ * fixed ~33px .oe_stat_button height from web/button_box.scss.
+ */
+
+.o-form-buttonbox .oe_stat_button,
+.oe_button_box .oe_stat_button {
+    height: auto !important;
+    min-height: 2.5rem !important;
+    max-height: none !important;
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+    align-items: center !important;
+    overflow: visible !important;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_info,
+.oe_button_box .oe_stat_button .o_stat_info,
+.o-form-buttonbox .oe_stat_button .o_field_statinfo,
+.oe_button_box .oe_stat_button .o_field_statinfo {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    max-width: 100% !important;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_text,
+.oe_button_box .oe_stat_button .o_stat_text {
+    font-size: 0.72rem !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+}
+
+.o-form-buttonbox .oe_stat_button .o_stat_value,
+.oe_button_box .oe_stat_button .o_stat_value {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Undo vendor oversized padding/font rules that fight Odoo 19 */
+.oe_button_box .oe_stat_button {
+    min-width: 7.5em !important;
+    width: auto !important;
+}

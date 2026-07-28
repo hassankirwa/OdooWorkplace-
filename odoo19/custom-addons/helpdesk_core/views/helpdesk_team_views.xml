@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_team_form_core" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.core</field>
+        <field name="model">helpdesk.team</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_team_form"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="company_id" groups="base.group_multi_company"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_team_list_core" model="ir.ui.view">
+        <field name="name">helpdesk.team.list.core</field>
+        <field name="model">helpdesk.team</field>
+        <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_team_tree"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

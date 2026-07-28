@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_telephony" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.telephony</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
+        <field name="priority">65</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_click_to_call"
+                        type="object"
+                        string="Click to Call"
+                        class="btn-secondary"
+                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_call_logs"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-phone"
+                        invisible="call_log_count == 0">
+                    <field name="call_log_count" widget="statinfo" string="Calls"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

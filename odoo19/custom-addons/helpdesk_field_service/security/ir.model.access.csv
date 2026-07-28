@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_field_visit_user,helpdesk.field.visit user,model_helpdesk_field_visit,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_field_visit_manager,helpdesk.field.visit manager,model_helpdesk_field_visit,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_field_visit_material_user,helpdesk.field.visit.material user,model_helpdesk_field_visit_material,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
+access_field_visit_material_manager,helpdesk.field.visit.material manager,model_helpdesk_field_visit_material,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1

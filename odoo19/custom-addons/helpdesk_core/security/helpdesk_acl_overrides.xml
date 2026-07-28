@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="support_helpdesk_ticket.access_helpdesk_ticket_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_team_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_sla_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_knowledge_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_workflow_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_ticket_type_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_category_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_tag_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_call_log_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_channel_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+        <record id="support_helpdesk_ticket.access_helpdesk_ticket_message_user" model="ir.model.access">
+            <field name="group_id" ref="support_helpdesk_ticket.group_helpdesk_user"/>
+        </record>
+    </data>
+</odoo>

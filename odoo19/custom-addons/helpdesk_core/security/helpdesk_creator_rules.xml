@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ticket creators: create + read own tickets only. No write/unlink after submit.
+         Vendor post-create SLA writes run via create() elevated with same uid (su=True). -->
+    <record id="support_helpdesk_ticket.helpdesk_ticket_creator_rule" model="ir.rule">
+        <field name="name">Helpdesk Ticket: Creator Access</field>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

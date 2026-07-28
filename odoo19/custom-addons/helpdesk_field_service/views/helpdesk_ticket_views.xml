@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_field_service" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.field.service</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_field_visit" string="Plan Field Visit" type="object" class="btn-secondary" invisible="not project_id"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_field_visits" type="object" class="oe_stat_button" icon="fa-truck">
+                    <field name="field_visit_count" widget="statinfo" string="Visits"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

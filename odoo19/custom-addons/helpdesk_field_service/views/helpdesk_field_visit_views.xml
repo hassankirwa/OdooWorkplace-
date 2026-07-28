@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_field_visit_search" model="ir.ui.view">
+        <field name="name">helpdesk.field.visit.search</field>
+        <field name="model">helpdesk.field.visit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ticket_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <filter name="my_visits" string="My Visits" domain="[('technician_id', '=', uid)]"/>
+                <filter name="today" string="Today" date="scheduled_start"/>
+                <filter name="open" string="Open" domain="[('state', 'not in', ('done', 'cancelled'))]"/>
+                <group>
+                    <filter name="group_technician" string="Technician" context="{'group_by': 'technician_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_day" string="Scheduled Day" context="{'group_by': 'scheduled_start:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_helpdesk_field_visit_list" model="ir.ui.view">
+        <field name="name">helpdesk.field.visit.list</field>
+        <field name="model">helpdesk.field.visit</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'done'" decoration-muted="state == 'cancelled'" decoration-warning="state in ('travel', 'onsite', 'working')">
+                <field name="name"/>
+                <field name="ticket_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <field name="scheduled_start"/>
+                <field name="scheduled_end"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_helpdesk_field_visit_calendar" model="ir.ui.view">
+        <field name="name">helpdesk.field.visit.calendar</field>
+        <field name="model">helpdesk.field.visit</field>
+        <field name="arch" type="xml">
+            <calendar string="Field Visit Schedule"
+                      date_start="scheduled_start"
+                      date_stop="scheduled_end"
+                      color="technician_id"
+                      mode="week"
+                      event_open_popup="true">
+                <field name="name"/>
+                <field name="ticket_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_helpdesk_field_visit_form" model="ir.ui.view">
+        <field name="name">helpdesk.field.visit.form</field>
+        <field name="model">helpdesk.field.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_schedule" string="Schedule" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_dispatch" string="Dispatch" type="object" class="oe_highlight" invisible="state != 'scheduled'" groups="helpdesk_core.group_helpdesk_team_leader,support_helpdesk_ticket.group_helpdesk_manager"/>
+                    <button name="action_start_travel" string="Start Travel" type="object" class="oe_highlight" invisible="state != 'dispatched'"/>
+                    <button name="action_arrive" string="Arrived" type="object" class="oe_highlight" invisible="state != 'travel'"/>
+                    <button name="action_start_work" string="Start Work" type="object" class="oe_highlight" invisible="state != 'onsite'"/>
+                    <button name="action_complete" string="Complete" type="object" class="oe_highlight" invisible="state != 'working'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ('draft', 'scheduled', 'dispatched')"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,dispatched,travel,onsite,working,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_task" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not task_id">
+                            <span class="o_stat_text">Project Task</span>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Completed" bg_color="text-bg-success" invisible="state != 'done'"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="ticket_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="project_id" readonly="state != 'draft'"/>
+                            <field name="task_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="technician_id" readonly="state in ('travel', 'onsite', 'working', 'done')"/>
+                            <field name="scheduled_start" readonly="state in ('travel', 'onsite', 'working', 'done')"/>
+                            <field name="scheduled_end" readonly="state in ('travel', 'onsite', 'working', 'done')"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Visit">
+                            <group string="Service Address">
+                                <group>
+                                    <field name="street"/>
+                                    <field name="street2"/>
+                                    <field name="city"/>
+                                    <field name="zip"/>
+                                </group>
+                                <group>
+                                    <field name="state_id"/>
+                                    <field name="country_id"/>
+                                    <field name="latitude"/>
+                                    <field name="longitude"/>
+                                </group>
+                            </group>
+                            <field name="instructions"/>
+                        </page>
+                        <page string="Milestones">
+                            <group>
+                                <group>
+                                    <field name="dispatched_at"/>
+                                    <field name="travel_started_at"/>
+                                    <field name="arrived_at"/>
+                                </group>
+                                <group>
+                                    <field name="work_started_at"/>
+                                    <field name="completed_at"/>
+                                    <field name="travel_minutes"/>
+                                    <field name="work_minutes"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Materials">
+                            <field name="material_line_ids" readonly="state == 'done'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="planned_quantity"/>
+                                    <field name="used_quantity"/>
+                                    <field name="product_uom_id" readonly="1"/>
+                                    <field name="stock_move_id" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Evidence &amp; Completion">
+                            <group>
+                                <field name="photo_ids" widget="many2many_binary"/>
+                                <field name="completion_report"/>
+                                <field name="signature_required"/>
+                                <field name="signed_by" invisible="not signature_required"/>
+                                <field name="customer_signature" widget="signature" invisible="not signature_required"/>
+                                <field name="signed_at" invisible="not signed_at"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_helpdesk_field_visit" model="ir.actions.act_window">
+        <field name="name">Field Visits</field>
+        <field name="res_model">helpdesk.field.visit</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="search_view_id" ref="view_helpdesk_field_visit_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+    <menuitem id="menu_helpdesk_field_visit"
+              name="Field Visits"
+              parent="helpdesk_core.menu_helpdesk_operations"
+              action="action_helpdesk_field_visit"
+              sequence="10"
+              groups="support_helpdesk_ticket.group_helpdesk_user"/>
+</odoo>

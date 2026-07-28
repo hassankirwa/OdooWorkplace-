@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_after_sales" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.after.sales</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
+        <field name="priority">45</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_returns" type="object" class="oe_stat_button" icon="fa-undo">
+                    <field name="return_request_count" widget="statinfo" string="Returns"/>
+                </button>
+                <button name="action_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench">
+                    <field name="repair_order_count" widget="statinfo" string="Repairs"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="After-Sales" name="after_sales">
+                    <group>
+                        <group>
+                            <field name="customer_asset_id"/>
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                        </group>
+                        <group>
+                            <field name="warranty_status" widget="badge"/>
+                        </group>
+                    </group>
+                    <separator string="Returns"/>
+                    <field name="return_request_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="sale_order_id"/>
+                            <field name="state" widget="badge"/>
+                            <field name="create_date"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Classic form only (inherits core; creator form untouched). -->
+    <record id="view_helpdesk_ticket_form_knowledge" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.knowledge</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_attach_suggested_articles"
+                        string="Link Suggestions"
+                        type="object"
+                        class="btn-secondary"
+                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"
+                        invisible="not suggested_article_ids"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Suggested Articles" name="suggested_articles"
+                      groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager">
+                    <field name="suggested_article_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="category_id"/>
+                            <field name="ticket_type_ids" widget="many2many_tags"/>
+                            <field name="review_state" widget="badge"/>
+                            <field name="state" widget="badge"/>
+                            <field name="view_count"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

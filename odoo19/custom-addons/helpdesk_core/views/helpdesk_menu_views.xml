@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_helpdesk_operations"
+              name="Operations"
+              parent="support_helpdesk_ticket.menu_helpdesk_root"
+              sequence="17"
+              groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+
+    <menuitem id="menu_helpdesk_sites"
+              name="Customer Sites"
+              parent="menu_helpdesk_operations"
+              action="action_helpdesk_site"
+              sequence="10"
+              groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+
+    <menuitem id="menu_helpdesk_assets"
+              name="Supported Assets"
+              parent="menu_helpdesk_operations"
+              action="action_helpdesk_asset"
+              sequence="20"
+              groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+</odoo>

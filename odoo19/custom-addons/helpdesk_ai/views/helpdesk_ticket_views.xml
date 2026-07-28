@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_ai" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.ai</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
+        <field name="priority">70</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_ask_ai_assist"
+                        type="object"
+                        string="Ask AI"
+                        class="btn-secondary"
+                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+                <button name="action_ask_ai_reply_draft"
+                        type="object"
+                        string="AI Reply Draft"
+                        class="btn-secondary"
+                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_ai_suggestions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-lightbulb-o"
+                        invisible="ai_suggestion_count == 0">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="ai_pending_suggestion_count"/></span>
+                        <span class="o_stat_text">AI Pending</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Assistance" name="ai_assistance"
+                      groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager">
+                    <div class="text-muted mb-2">
+                        Suggestions are advisory. Approve/Apply explicitly. Drafts insert as internal notes only — never auto-sent.
+                    </div>
+                    <field name="ai_suggestion_ids">
+                        <list>
+                            <field name="suggestion_type"/>
+                            <field name="title"/>
+                            <field name="confidence"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_approve_and_apply" type="object" string="Apply" icon="fa-bolt"
+                                    invisible="state not in ('pending','approved')"/>
+                            <button name="action_insert_draft_as_note" type="object" string="Insert Note"
+                                    invisible="suggestion_type != 'response_draft' or state == 'rejected'"/>
+                            <button name="action_reject" type="object" string="Reject" icon="fa-times"
+                                    invisible="state != 'pending'"/>
+                        </list>
+                    </field>
+                    <field name="ai_request_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="request_type"/>
+                            <field name="state" widget="badge"/>
+                            <field name="suggestion_count"/>
+                            <field name="create_date"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

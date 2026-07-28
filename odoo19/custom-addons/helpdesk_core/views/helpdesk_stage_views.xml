@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_stage_list" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.stage.list</field>
+        <field name="model">helpdesk.ticket.stage</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="legacy_state"/>
+                <field name="team_ids" widget="many2many_tags" optional="show"/>
+                <field name="pause_sla" optional="show"/>
+                <field name="waiting_reason" optional="show"/>
+                <field name="fold" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_stage_form" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.stage.form</field>
+        <field name="model">helpdesk.ticket.stage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="legacy_state"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="fold"/>
+                            <field name="pause_sla"/>
+                            <field name="waiting_reason"/>
+                            <field name="is_resolved"/>
+                            <field name="is_closed"/>
+                            <field name="is_cancelled"/>
+                        </group>
+                    </group>
+                    <field name="team_ids" widget="many2many_tags"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_ticket_stage" model="ir.actions.act_window">
+        <field name="name">Ticket Stages</field>
+        <field name="res_model">helpdesk.ticket.stage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_helpdesk_ticket_stages"
+              name="Stages"
+              parent="support_helpdesk_ticket.menu_helpdesk_configuration"
+              action="action_helpdesk_ticket_stage"
+              sequence="45"
+              groups="support_helpdesk_ticket.group_helpdesk_manager"/>
+</odoo>

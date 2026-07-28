@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="helpdesk_core.OverviewDashboard">
+        <div class="o_helpdesk_overview h-100 overflow-auto bg-view">
+            <div class="o_control_panel d-flex align-items-center justify-content-between flex-wrap gap-2 px-3 py-2 border-bottom bg-view sticky-top">
+                <div>
+                    <h1 class="m-0 fs-3">Overview</h1>
+                    <div class="text-muted small">Work queue overview — click any figure to open tickets. Trends live under Analytics.</div>
+                </div>
+                <button type="button" class="btn btn-secondary" t-on-click="refresh" t-att-disabled="state.loading">
+                    <i class="fa fa-refresh me-1"/>Refresh
+                </button>
+            </div>
+
+            <div class="p-3">
+                <t t-if="state.loading">
+                    <div class="text-center text-muted py-5">Loading overview…</div>
+                </t>
+                <t t-else="">
+                    <div class="row g-3 mb-3 o_helpdesk_overview_kpis">
+                        <t t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.key">
+                            <div class="col-6 col-md-4 col-xl">
+                                <button type="button"
+                                        class="o_helpdesk_kpi_card btn w-100 text-start border shadow-sm h-100"
+                                        t-att-class="'o_helpdesk_kpi_' + kpi.tone"
+                                        t-att-data-kpi="kpi.key"
+                                        t-on-click="() => this.onKpiClick(kpi)">
+                                    <div class="d-flex align-items-start justify-content-between gap-2">
+                                        <div>
+                                            <div class="text-muted small text-uppercase fw-semibold" t-esc="kpi.label"/>
+                                            <div class="display-6 fw-bold lh-1 mt-1" t-esc="kpi.count"/>
+                                        </div>
+                                        <i class="fa fa-lg mt-1 opacity-75" t-att-class="kpi.icon"/>
+                                    </div>
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-5">
+                            <div class="card h-100 o_helpdesk_overview_panel">
+                                <div class="card-header fw-semibold">Open by stage</div>
+                                <div class="card-body">
+                                    <div class="o_helpdesk_chart_wrap">
+                                        <canvas t-ref="stageChart"/>
+                                    </div>
+                                    <t t-if="!state.data.stage_distribution.length">
+                                        <div class="text-muted text-center py-4">No open tickets</div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="card h-100 o_helpdesk_overview_panel">
+                                <div class="card-header fw-semibold">Received vs resolved (7 days)</div>
+                                <div class="card-body">
+                                    <div class="o_helpdesk_chart_wrap o_helpdesk_chart_wrap_wide">
+                                        <canvas t-ref="trendChart"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-lg-5">
+                            <div class="card h-100 o_helpdesk_overview_panel">
+                                <div class="card-header fw-semibold">Team workload</div>
+                                <div class="card-body">
+                                    <t t-if="!state.data.team_workload.length">
+                                        <div class="text-muted">No open tickets by team</div>
+                                    </t>
+                                    <t t-foreach="state.data.team_workload" t-as="team" t-key="team.id">
+                                        <button type="button"
+                                                class="btn btn-link text-decoration-none text-body w-100 px-0 mb-2 o_helpdesk_team_row"
+                                                t-on-click="() => this.onTeamClick(team)">
+                                            <div class="d-flex justify-content-between small mb-1">
+                                                <span t-esc="team.label"/>
+                                                <span class="fw-semibold" t-esc="team.count"/>
+                                            </div>
+                                            <div class="progress" style="height: 8px;">
+                                                <div class="progress-bar" role="progressbar"
+                                                     t-att-style="'width:' + teamWidth(team)"/>
+                                            </div>
+                                        </button>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="card h-100 o_helpdesk_overview_panel">
+                                <div class="card-header fw-semibold">Work queue</div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-hover mb-0 o_helpdesk_work_queue">
+                                        <thead>
+                                            <tr>
+                                                <th>Ticket</th>
+                                                <th>Stage</th>
+                                                <th>Assignee</th>
+                                                <th>SLA</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-if="!state.data.work_queue.length">
+                                                <tr>
+                                                    <td colspan="4" class="text-muted text-center py-3">Queue is clear</td>
+                                                </tr>
+                                            </t>
+                                            <t t-foreach="state.data.work_queue" t-as="ticket" t-key="ticket.id">
+                                                <tr class="cursor-pointer" t-on-click="() => this.onTicketClick(ticket)">
+                                                    <td>
+                                                        <div class="fw-semibold" t-esc="ticket.number || ('#' + ticket.id)"/>
+                                                        <div class="text-muted small text-truncate" style="max-width: 280px;" t-esc="ticket.name"/>
+                                                    </td>
+                                                    <td t-esc="ticket.stage"/>
+                                                    <td t-esc="ticket.assignee"/>
+                                                    <td>
+                                                        <span class="badge" t-att-class="slaClass(ticket.sla)" t-esc="ticket.sla || '—'"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_helpdesk_core" model="ir.ui.view">
+        <field name="name">res.partner.form.helpdesk.core</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="helpdesk_company_ticket_access"
+                       groups="support_helpdesk_ticket.group_helpdesk_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

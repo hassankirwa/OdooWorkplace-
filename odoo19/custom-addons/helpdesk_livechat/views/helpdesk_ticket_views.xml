@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_livechat" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.livechat</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
+        <field name="priority">60</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_livechats"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-comments"
+                        invisible="livechat_count == 0">
+                    <field name="livechat_count" widget="statinfo" string="Chats"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Live Chat" name="livechat"
+                      groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager">
+                    <group>
+                        <field name="livechat_channel_id"/>
+                    </group>
+                    <field name="livechat_channel_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="livechat_operator_id"/>
+                            <field name="livechat_end_dt"/>
+                            <field name="livechat_source_url"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

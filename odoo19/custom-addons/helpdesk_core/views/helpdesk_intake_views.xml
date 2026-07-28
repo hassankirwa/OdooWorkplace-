@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_intake_wizard_form" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.intake.wizard.form</field>
+        <field name="model">helpdesk.ticket.intake.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ticket Intake">
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not duplicate_warning">
+                        <field name="duplicate_warning" readonly="1" class="oe_inline"/>
+                    </div>
+                    <group string="1. Customer">
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="contact_partner_id"/>
+                            <field name="site_id"/>
+                            <field name="phone_number"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="2. Request">
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                    <group string="3. Classification">
+                        <group>
+                            <field name="ticket_type_id"/>
+                            <field name="category_id"/>
+                            <field name="channel_id"/>
+                        </group>
+                        <group>
+                            <field name="team_id"/>
+                        </group>
+                    </group>
+                    <group string="4. Business Impact">
+                        <group>
+                            <field name="impact"/>
+                            <field name="urgency"/>
+                        </group>
+                        <group>
+                            <field name="priority" readonly="1"/>
+                            <field name="priority_label" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="5. Asset">
+                        <field name="asset_id"/>
+                    </group>
+                    <group string="Duplicates" invisible="not duplicate_ticket_ids">
+                        <field name="duplicate_ticket_ids" readonly="1">
+                            <list>
+                                <field name="ticket_number"/>
+                                <field name="name"/>
+                                <field name="stage_id"/>
+                                <field name="create_date"/>
+                            </list>
+                        </field>
+                        <field name="link_ticket_id"/>
+                        <field name="force_create"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_submit" type="object" string="Submit Ticket" class="btn-primary"/>
+                    <button name="action_open_duplicate" type="object" string="Open Existing"
+                            invisible="not duplicate_ticket_ids"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_ticket_intake" model="ir.actions.act_window">
+        <field name="name">Create Ticket</field>
+        <field name="res_model">helpdesk.ticket.intake.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_channel_code': 'phone'}</field>
+    </record>
+
+    <record id="view_helpdesk_ticket_form_creator" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.creator</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0" string="Submitted Ticket">
+                <header>
+                    <field name="stage_id" widget="statusbar"/>
+                    <field name="state" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ticket_number" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="name" readonly="1"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="contact_partner_id" readonly="1"/>
+                            <field name="site_id" readonly="1"/>
+                            <field name="asset_id" readonly="1"/>
+                            <field name="ticket_type_id" readonly="1"/>
+                            <field name="channel_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="team_id" readonly="1"/>
+                            <field name="category_id" readonly="1"/>
+                            <field name="impact" readonly="1"/>
+                            <field name="urgency" readonly="1"/>
+                            <field name="priority" readonly="1"/>
+                            <field name="priority_label" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_list_creator" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.list.creator</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="ticket_number"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="site_id" optional="show"/>
+                <field name="ticket_type_id"/>
+                <field name="stage_id"/>
+                <field name="priority_label"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_my_submitted_tickets" model="ir.actions.act_window">
+        <field name="name">My Submitted Tickets</field>
+        <field name="res_model">helpdesk.ticket</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('create_uid', '=', uid)]</field>
+        <field name="context">{'default_creator_id': uid}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_helpdesk_ticket_list_creator')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_helpdesk_ticket_form_creator')})]"/>
+    </record>
+
+    <menuitem id="menu_helpdesk_ticket_intake_root"
+              name="Ticket Intake"
+              parent="support_helpdesk_ticket.menu_helpdesk_root"
+              sequence="5"
+              groups="support_helpdesk_ticket.group_helpdesk_ticket_creator,support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+
+    <menuitem id="menu_helpdesk_ticket_intake_create"
+              name="Create Ticket"
+              parent="menu_helpdesk_ticket_intake_root"
+              action="action_helpdesk_ticket_intake"
+              sequence="10"
+              groups="support_helpdesk_ticket.group_helpdesk_ticket_creator,support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+
+    <menuitem id="menu_helpdesk_my_submitted_tickets"
+              name="My Submitted Tickets"
+              parent="menu_helpdesk_ticket_intake_root"
+              action="action_helpdesk_my_submitted_tickets"
+              sequence="20"
+              groups="support_helpdesk_ticket.group_helpdesk_ticket_creator"/>
+</odoo>

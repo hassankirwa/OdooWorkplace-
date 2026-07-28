@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="support_helpdesk_ticket.helpdesk_ticket_portal_rule" model="ir.rule">
+            <field name="domain_force">[('commercial_partner_id', '=', user.partner_id.commercial_partner_id.id)] if user.partner_id.helpdesk_company_ticket_access else [('partner_id', '=', user.partner_id.id)]</field>
+        </record>
+
+        <record id="support_helpdesk_ticket.helpdesk_ticket_user_rule" model="ir.rule">
+            <field name="domain_force">[
+                ('company_id', 'in', company_ids),
+                '|', '|',
+                ('user_id', '=', user.id),
+                ('team_id.member_ids', 'in', [user.id]),
+                ('team_id', '=', False)
+            ]</field>
+        </record>
+
+        <record id="support_helpdesk_ticket.helpdesk_ticket_agent_rule" model="ir.rule">
+            <field name="domain_force">[
+                ('company_id', 'in', company_ids),
+                '|',
+                ('team_id.member_ids', 'in', [user.id]),
+                ('team_id', '=', False)
+            ]</field>
+        </record>
+
+        <record id="support_helpdesk_ticket.helpdesk_ticket_manager_rule" model="ir.rule">
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+
+    <record id="rule_helpdesk_ticket_company" model="ir.rule">
+        <field name="name">Helpdesk Ticket: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_ticket"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_stage_company" model="ir.rule">
+        <field name="name">Helpdesk Stage: Allowed Companies</field>
+        <field name="model_id" ref="model_helpdesk_ticket_stage"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', [False] + company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_team_company" model="ir.rule">
+        <field name="name">Helpdesk Team: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_team"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_sla_company" model="ir.rule">
+        <field name="name">Helpdesk SLA: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_sla_policy"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_knowledge_company" model="ir.rule">
+        <field name="name">Helpdesk Article: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_knowledge_article"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_call_company" model="ir.rule">
+        <field name="name">Helpdesk Call: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_call_log"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_category_company" model="ir.rule">
+        <field name="name">Helpdesk Category: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_category"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_type_company" model="ir.rule">
+        <field name="name">Helpdesk Type: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_ticket_type"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_tag_company" model="ir.rule">
+        <field name="name">Helpdesk Tag: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_tag"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_channel_company" model="ir.rule">
+        <field name="name">Helpdesk Channel: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_channel"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_workflow_company" model="ir.rule">
+        <field name="name">Helpdesk Workflow: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_workflow_rule"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_site_company" model="ir.rule">
+        <field name="name">Helpdesk Site: Allowed Companies</field>
+        <field name="model_id" ref="model_helpdesk_site"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_asset_company" model="ir.rule">
+        <field name="name">Helpdesk Asset: Allowed Companies</field>
+        <field name="model_id" ref="model_helpdesk_asset"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_helpdesk_ticket_message_company" model="ir.rule">
+        <field name="name">Helpdesk Ticket Message: Allowed Companies</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_ticket_message"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Portal may only see customer-facing legacy messages on accessible tickets -->
+    <record id="rule_helpdesk_ticket_message_portal" model="ir.rule">
+        <field name="name">Portal: customer messages on own/delegated tickets</field>
+        <field name="model_id" ref="support_helpdesk_ticket.model_helpdesk_ticket_message"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('message_type', '=', 'customer'), ('ticket_id.commercial_partner_id', '=', user.partner_id.commercial_partner_id.id)] if user.partner_id.helpdesk_company_ticket_access else [('message_type', '=', 'customer'), ('ticket_id.partner_id', '=', user.partner_id.id)]</field>
+    </record>
+</odoo>
