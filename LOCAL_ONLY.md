@@ -18,3 +18,5 @@ This GitHub repo is **public**. These paths remain on your machine only
 
 Your local copies are **not deleted** by connecting git. After clone, restore
 `odoo.conf`, venv, Odoo `server/`, vendor helpdesk, and any third-party addons before running.
+
+Fresh install / upgrade / seed / verify for TechServe: [odoo19/TECHSERVE_OPS.md](odoo19/TECHSERVE_OPS.md).

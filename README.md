@@ -1,5 +1,10 @@
 # Local Odoo workspace
 
+**Odoo 19 TechServe helpdesk** (`odoo19techserve`): install/upgrade checklist in
+[`odoo19/TECHSERVE_OPS.md`](odoo19/TECHSERVE_OPS.md); live demo script in
+[`odoo19/TECHSERVE_DEMO_WALKTHROUGH.md`](odoo19/TECHSERVE_DEMO_WALKTHROUGH.md).
+Credentials stay local — see [`LOCAL_ONLY.md`](LOCAL_ONLY.md).
+
 This workspace keeps each Odoo release self-contained:
 
 ```text

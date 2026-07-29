@@ -5,6 +5,8 @@ Login: <http://localhost:8071/web/login?db=odoo19techserve>
 
 Accounts and passwords: see [TECHSERVE_DEMO_USERS.md](TECHSERVE_DEMO_USERS.md).
 
+Rebuild / upgrade from a fresh machine: [TECHSERVE_OPS.md](TECHSERVE_OPS.md).
+
 ## One-time prep
 
 ```powershell
