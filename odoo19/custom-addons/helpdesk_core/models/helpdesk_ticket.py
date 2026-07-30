@@ -356,6 +356,10 @@ class HelpdeskTicket(models.Model):
         old_pause_state = {
             ticket.id: bool(ticket.stage_id.pause_sla) for ticket in self
         }
+        # Capture before sync may inject stage_id from a direct state write.
+        stage_driven = bool(vals.get("stage_id")) and not self.env.context.get(
+            "helpdesk_skip_stage_sync"
+        )
         if not self.env.context.get("helpdesk_skip_stage_sync"):
             if vals.get("stage_id"):
                 stage = self.env["helpdesk.ticket.stage"].browse(vals["stage_id"])
@@ -383,7 +387,12 @@ class HelpdeskTicket(models.Model):
                 )
                 if len(stages) == 1:
                     vals["stage_id"] = stages.id
-        result = super().write(vals)
+        # Stage is the operational workflow; skip vendor state-transition matrix
+        # when stage_id drives the write (statusbar / kanban drag).
+        records = (
+            self.with_context(skip_state_validation=True) if stage_driven else self
+        )
+        result = super(HelpdeskTicket, records).write(vals)
         if not self.env.context.get("helpdesk_skip_sla_pause"):
             now = fields.Datetime.now()
             for ticket in self:
@@ -957,3 +966,77 @@ class HelpdeskTicket(models.Model):
             "domain": domain or [],
             "target": "current",
         }
+
+    def action_open_assign_wizard(self):
+        """Open assign wizard from form header or kanban card."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Assign Ticket"),
+            "res_model": "helpdesk.ticket.assign.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_ticket_id": self.id,
+            },
+        }
+
+    def action_open_stage_change_wizard(self):
+        """Open stage change wizard with optional customer/team notifications."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Change Stage"),
+            "res_model": "helpdesk.ticket.stage.change.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_ticket_id": self.id,
+            },
+        }
+
+    @api.model
+    def _fix_odoo19_act_window(self, action):
+        """Odoo 19 removed the `tree` view type; vendor actions still return it."""
+        if not isinstance(action, dict):
+            return action
+        view_mode = action.get("view_mode")
+        if view_mode and "tree" in view_mode:
+            action = dict(action)
+            action["view_mode"] = ",".join(
+                "list" if part.strip() == "tree" else part.strip()
+                for part in view_mode.split(",")
+                if part.strip()
+            )
+        views = action.get("views")
+        if views:
+            action = dict(action)
+            action["views"] = [
+                (view_id, "list" if view_type == "tree" else view_type)
+                for view_id, view_type in views
+            ]
+        return action
+
+    def action_open_linked_records(self):
+        return self._fix_odoo19_act_window(super().action_open_linked_records())
+
+    def action_manage_links(self):
+        return self._fix_odoo19_act_window(super().action_manage_links())
+
+    def action_view_status_history(self):
+        return self._fix_odoo19_act_window(super().action_view_status_history())
+
+    def action_view_assignment_history(self):
+        return self._fix_odoo19_act_window(super().action_view_assignment_history())
+
+    def action_view_notification_history(self):
+        return self._fix_odoo19_act_window(super().action_view_notification_history())
+
+    def action_view_knowledge_articles(self):
+        return self._fix_odoo19_act_window(super().action_view_knowledge_articles())
+
+    def action_view_reminders(self):
+        return self._fix_odoo19_act_window(super().action_view_reminders())
+
+    def action_view_child_tickets(self):
+        return self._fix_odoo19_act_window(super().action_view_child_tickets())

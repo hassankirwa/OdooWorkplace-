@@ -5,3 +5,6 @@ access_helpdesk_return_user,helpdesk.return.request user,model_helpdesk_return_r
 access_helpdesk_return_manager,helpdesk.return.request manager,model_helpdesk_return_request,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
 access_helpdesk_return_line_user,helpdesk.return.request.line user,model_helpdesk_return_request_line,support_helpdesk_ticket.group_helpdesk_user,1,1,1,0
 access_helpdesk_return_line_manager,helpdesk.return.request.line manager,model_helpdesk_return_request_line,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,1
+access_repair_order_helpdesk_user,repair.order helpdesk user,repair.model_repair_order,support_helpdesk_ticket.group_helpdesk_user,1,0,0,0
+access_repair_order_helpdesk_agent,repair.order helpdesk agent,repair.model_repair_order,support_helpdesk_ticket.group_helpdesk_agent,1,1,0,0
+access_repair_order_helpdesk_manager,repair.order helpdesk manager,repair.model_repair_order,support_helpdesk_ticket.group_helpdesk_manager,1,1,1,0

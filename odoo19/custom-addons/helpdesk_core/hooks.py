@@ -71,6 +71,41 @@ def post_init_hook(env):
                     company.display_name,
                 )
 
+    _assign_apps_home_action(env)
+
+
+def _assign_apps_home_action(env):
+    """Send helpdesk roles to the Apps home screen after login."""
+    try:
+        home = env.ref("helpdesk_core.action_helpdesk_apps_home")
+    except ValueError:
+        return
+    group_xmlids = (
+        "support_helpdesk_ticket.group_helpdesk_ticket_creator",
+        "support_helpdesk_ticket.group_helpdesk_user",
+        "support_helpdesk_ticket.group_helpdesk_agent",
+        "support_helpdesk_ticket.group_helpdesk_manager",
+        "helpdesk_core.group_helpdesk_team_leader",
+        "helpdesk_core.group_helpdesk_billing",
+        "helpdesk_core.group_helpdesk_administrator",
+    )
+    group_ids = []
+    for xmlid in group_xmlids:
+        try:
+            group_ids.append(env.ref(xmlid).id)
+        except ValueError:
+            continue
+    if not group_ids:
+        return
+    users = env["res.users"].sudo().search(
+        [("share", "=", False), ("group_ids", "in", group_ids)]
+    )
+    vals = {"action_id": home.id}
+    if "sidebar_type" in env["res.users"]._fields:
+        vals["sidebar_type"] = "large"
+    users.write(vals)
+    _logger.info("Assigned Apps home action to %s helpdesk users", len(users))
+
 
 def _link_type_default_teams(env, company):
     mapping = {

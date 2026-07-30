@@ -7,14 +7,6 @@
         <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
         <field name="priority">55</field>
         <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button name="action_attach_suggested_articles"
-                        string="Link Suggestions"
-                        type="object"
-                        class="btn-secondary"
-                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"
-                        invisible="not suggested_article_ids"/>
-            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page string="Suggested Articles" name="suggested_articles"
                       groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager">
@@ -28,6 +20,14 @@
                             <field name="view_count"/>
                         </list>
                     </field>
+                    <div class="mt-2">
+                        <button name="action_attach_suggested_articles"
+                                string="Link Suggested Articles"
+                                type="object"
+                                class="btn-secondary"
+                                groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"
+                                invisible="not suggested_article_ids"/>
+                    </div>
                 </page>
             </xpath>
         </field>

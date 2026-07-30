@@ -1,6 +1,6 @@
 {
     "name": "Helpdesk Telephony",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Helpdesk",
     "summary": "Provider-neutral telephony webhooks, caller matching, and click-to-call",
     "author": "Hassan Kirwa",

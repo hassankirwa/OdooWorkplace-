@@ -6,12 +6,62 @@
         <field name="inherit_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_form"/>
         <field name="priority">30</field>
         <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="o_helpdesk_ticket_form" separator=" "/>
+            </xpath>
             <xpath expr="//header/field[@name='state']" position="replace">
                 <field name="state" invisible="1"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_assign']" position="before">
                 <field name="stage_id"
                        widget="statusbar"
                        options="{'clickable': true}"
                        domain="['&amp;', ('company_id', 'in', [False, company_id]), '|', ('team_ids', '=', False), ('team_ids', 'in', [team_id])]"/>
+            </xpath>
+            <!-- Slim header: stage statusbar + Assign… (+ Change Status). Hide vendor duplicates. -->
+            <xpath expr="//header/button[@name='action_assign']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_start_progress']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_resolve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_close']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_reopen']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_increase_priority']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_decrease_priority']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- Reminder/template/article already covered by fields, smart buttons, or Knowledge tab -->
+            <xpath expr="//header/button[@name='action_apply_template']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_create_article_from_ticket']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_create_reminder']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_change_status_wizard']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_assign']" position="after">
+                <button name="action_open_assign_wizard" string="Assign…" type="object"
+                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
+                <button name="action_open_stage_change_wizard" string="Change Stage…" type="object"
+                        class="btn-secondary"
+                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
             </xpath>
             <xpath expr="//field[@name='ticket_number']" position="before">
                 <field name="company_id" groups="base.group_multi_company"/>
@@ -48,6 +98,16 @@
                         class="oe_stat_button" icon="fa-link">
                     <field name="model_link_count" widget="statinfo" string="Linked"/>
                 </button>
+            </xpath>
+            <!-- Duplicate link actions live on Linked Records tab -->
+            <xpath expr="//div[@name='button_box']/button[@name='action_quick_add_link']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_manual_auto_link']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_manage_links']" position="attributes">
+                <attribute name="invisible">1</attribute>
             </xpath>
             <xpath expr="//div[@name='button_box']/button[@name='action_view_status_history']" position="replace">
                 <button name="action_view_status_history" type="object"
@@ -104,7 +164,125 @@
                 <field name="stage_id"/>
                 <field name="company_id"/>
             </xpath>
+            <xpath expr="//div[hasclass('helpdesk_card_footer')]" position="replace">
+                <div class="helpdesk_card_footer d-flex align-items-center justify-content-between flex-wrap gap-1">
+                    <div>
+                        <i class="fa fa-calendar" style="margin-right: 6px;" title="Creation Date"/>
+                        <field name="create_date" widget="date"/>
+                    </div>
+                    <button name="action_open_assign_wizard" type="object"
+                            class="btn btn-sm o_helpdesk_btn_assign"
+                            invisible="user_id"
+                            groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager">
+                        Assign
+                    </button>
+                    <button name="action_open_assign_wizard" type="object"
+                            class="btn btn-sm o_helpdesk_btn_assigned"
+                            invisible="not user_id"
+                            groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager">
+                        Assigned
+                    </button>
+                </div>
+            </xpath>
         </field>
+    </record>
+
+    <record id="support_helpdesk_ticket.action_helpdesk_ticket" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="support_helpdesk_ticket.action_helpdesk_ticket_my_tickets" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="support_helpdesk_ticket.action_helpdesk_ticket_all" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="support_helpdesk_ticket.action_helpdesk_ticket_unassigned" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+        <!-- Drop search_default_new so all open unassigned stages are visible -->
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Force stage kanban (not assignment board) on Tickets / My Tickets -->
+    <record id="action_helpdesk_ticket_view_kanban_stage" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_kanban"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket"/>
+    </record>
+    <record id="action_helpdesk_ticket_view_list_main" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_tree"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket"/>
+    </record>
+    <record id="action_helpdesk_ticket_view_form_main" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_form"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket"/>
+    </record>
+
+    <record id="action_helpdesk_my_tickets_view_kanban_stage" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_kanban"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_my_tickets"/>
+    </record>
+    <record id="action_helpdesk_my_tickets_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_tree"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_my_tickets"/>
+    </record>
+    <record id="action_helpdesk_my_tickets_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_form"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_my_tickets"/>
+    </record>
+
+    <!-- Same stage kanban for All Tickets + Unassigned (admin uniformity) -->
+    <record id="action_helpdesk_all_tickets_view_kanban_stage" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_kanban"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_all"/>
+    </record>
+    <record id="action_helpdesk_all_tickets_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_tree"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_all"/>
+    </record>
+    <record id="action_helpdesk_all_tickets_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_form"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_all"/>
+    </record>
+
+    <record id="action_helpdesk_unassigned_view_kanban_stage" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_kanban"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_unassigned"/>
+    </record>
+    <record id="action_helpdesk_unassigned_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_tree"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_unassigned"/>
+    </record>
+    <record id="action_helpdesk_unassigned_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="support_helpdesk_ticket.view_helpdesk_ticket_form"/>
+        <field name="act_window_id" ref="support_helpdesk_ticket.action_helpdesk_ticket_unassigned"/>
     </record>
 
     <record id="view_helpdesk_ticket_search_core" model="ir.ui.view">

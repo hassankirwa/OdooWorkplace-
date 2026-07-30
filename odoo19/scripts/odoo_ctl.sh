@@ -12,7 +12,12 @@ CONF="$ROOT/config/odoo.conf"
 LOG="$ROOT/logs/odoo.log"
 
 listening_pids() {
-  netstat -ano 2>/dev/null | rg "${PORT}.*LISTENING" | awk '{print $NF}' | sort -u
+  # Prefer grep (Git Bash); fall back to rg if present.
+  if command -v rg >/dev/null 2>&1; then
+    netstat -ano 2>/dev/null | rg "${PORT}.*LISTENING" | awk '{print $NF}' | sort -u
+  else
+    netstat -ano 2>/dev/null | grep "${PORT}" | grep "LISTENING" | awk '{print $NF}' | sort -u
+  fi
 }
 
 cmd_stop() {

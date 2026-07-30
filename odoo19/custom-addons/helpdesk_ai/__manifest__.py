@@ -1,6 +1,6 @@
 {
     "name": "Helpdesk AI",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.2",
     "category": "Services/Helpdesk",
     "summary": "Provider-neutral AI assistance with human-approved suggestions only",
     "author": "Hassan Kirwa",

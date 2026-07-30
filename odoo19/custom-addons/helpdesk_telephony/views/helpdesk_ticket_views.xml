@@ -6,13 +6,6 @@
         <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
         <field name="priority">65</field>
         <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button name="action_click_to_call"
-                        type="object"
-                        string="Click to Call"
-                        class="btn-secondary"
-                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
-            </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_call_logs"
                         type="object"

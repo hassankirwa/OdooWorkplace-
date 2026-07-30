@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_networking" model="helpdesk.category">
+        <field name="name">Networking &amp; Wi-Fi</field>
+        <field name="code">networking</field>
+        <field name="sequence">10</field>
+        <field name="description">Networks, Wi-Fi and internet equipment</field>
+    </record>
+    <record id="category_servers_apps" model="helpdesk.category">
+        <field name="name">Servers &amp; Business Applications</field>
+        <field name="code">servers_apps</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="category_security_systems" model="helpdesk.category">
+        <field name="name">CCTV &amp; Access Control</field>
+        <field name="code">security_systems</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="category_office_equipment" model="helpdesk.category">
+        <field name="name">Printers &amp; Office Equipment</field>
+        <field name="code">office_equipment</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="category_power" model="helpdesk.category">
+        <field name="name">UPS &amp; Backup Power</field>
+        <field name="code">power</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="category_maintenance" model="helpdesk.category">
+        <field name="name">Annual Maintenance</field>
+        <field name="code">maintenance</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="category_projects" model="helpdesk.category">
+        <field name="name">Installation &amp; Upgrade Projects</field>
+        <field name="code">projects</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="category_field_support" model="helpdesk.category">
+        <field name="name">Emergency Field Support</field>
+        <field name="code">field_support</field>
+        <field name="sequence">80</field>
+    </record>
+</odoo>

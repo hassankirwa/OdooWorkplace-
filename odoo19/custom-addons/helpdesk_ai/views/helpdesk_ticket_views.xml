@@ -6,18 +6,6 @@
         <field name="inherit_id" ref="helpdesk_core.view_helpdesk_ticket_form_core"/>
         <field name="priority">70</field>
         <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button name="action_ask_ai_assist"
-                        type="object"
-                        string="Ask AI"
-                        class="btn-secondary"
-                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
-                <button name="action_ask_ai_reply_draft"
-                        type="object"
-                        string="AI Reply Draft"
-                        class="btn-secondary"
-                        groups="support_helpdesk_ticket.group_helpdesk_user,support_helpdesk_ticket.group_helpdesk_agent,support_helpdesk_ticket.group_helpdesk_manager"/>
-            </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_ai_suggestions"
                         type="object"

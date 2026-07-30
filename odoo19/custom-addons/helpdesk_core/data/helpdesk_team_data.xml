@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="team_service_desk_l1" model="helpdesk.team">
+        <field name="name">Service Desk – Level 1</field>
+        <field name="description">First-line remote support and triage</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="team_infrastructure_l2" model="helpdesk.team">
+        <field name="name">Infrastructure – Level 2</field>
+        <field name="description">Networks, servers and infrastructure specialists</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="team_business_apps_l2" model="helpdesk.team">
+        <field name="name">Business Applications – Level 2</field>
+        <field name="description">Business application specialists</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="team_security_systems" model="helpdesk.team">
+        <field name="name">Security Systems – CCTV and Access Control</field>
+        <field name="description">CCTV and access-control specialists</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="team_field_nairobi" model="helpdesk.team">
+        <field name="name">Field Service – Nairobi</field>
+        <field name="description">On-site technicians covering Nairobi</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="team_field_regional" model="helpdesk.team">
+        <field name="name">Field Service – Regional</field>
+        <field name="description">On-site technicians covering regional sites</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="team_projects" model="helpdesk.team">
+        <field name="name">Projects and Installations</field>
+        <field name="description">Installations, upgrades and project delivery</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="team_billing" model="helpdesk.team">
+        <field name="name">Billing and Contracts</field>
+        <field name="description">Billing queries, contracts and commercial review</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

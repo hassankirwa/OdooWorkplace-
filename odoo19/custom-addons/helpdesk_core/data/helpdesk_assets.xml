@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="asset_helpdesk_smart_buttons" model="ir.asset">
+        <field name="name">Helpdesk smart button overflow fix</field>
+        <field name="bundle">web.assets_backend</field>
+        <field name="path">helpdesk_core/static/src/css/helpdesk_smart_buttons.css</field>
+        <field name="sequence">200</field>
+    </record>
+</odoo>

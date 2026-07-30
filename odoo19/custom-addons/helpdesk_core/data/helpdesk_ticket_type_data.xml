@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- TechServe Kenya ticket types -->
+    <record id="ticket_type_incident" model="helpdesk.ticket.type">
+        <field name="name">Incident</field>
+        <field name="code">incident</field>
+        <field name="description">Something stopped working</field>
+        <field name="allow_field_work" eval="True"/>
+        <field name="billing_expected" eval="False"/>
+        <field name="approval_required" eval="False"/>
+        <field name="default_priority">2</field>
+    </record>
+    <record id="ticket_type_service_request" model="helpdesk.ticket.type">
+        <field name="name">Service Request</field>
+        <field name="code">service_request</field>
+        <field name="description">Customer wants a standard service</field>
+        <field name="allow_field_work" eval="True"/>
+        <field name="billing_expected" eval="True"/>
+        <field name="approval_required" eval="False"/>
+        <field name="default_priority">1</field>
+    </record>
+    <record id="ticket_type_access_request" model="helpdesk.ticket.type">
+        <field name="name">Access Request</field>
+        <field name="code">access_request</field>
+        <field name="description">Account, permission or access change</field>
+        <field name="allow_field_work" eval="False"/>
+        <field name="billing_expected" eval="False"/>
+        <field name="approval_required" eval="True"/>
+        <field name="default_priority">1</field>
+    </record>
+    <record id="ticket_type_complaint" model="helpdesk.ticket.type">
+        <field name="name">Complaint</field>
+        <field name="code">complaint</field>
+        <field name="description">Customer dissatisfaction</field>
+        <field name="allow_field_work" eval="False"/>
+        <field name="billing_expected" eval="False"/>
+        <field name="approval_required" eval="False"/>
+        <field name="default_priority">2</field>
+    </record>
+    <record id="ticket_type_billing_query" model="helpdesk.ticket.type">
+        <field name="name">Billing Query</field>
+        <field name="code">billing_query</field>
+        <field name="description">Invoice, payment or contract query</field>
+        <field name="allow_field_work" eval="False"/>
+        <field name="billing_expected" eval="False"/>
+        <field name="approval_required" eval="False"/>
+        <field name="default_priority">1</field>
+    </record>
+    <record id="ticket_type_change_request" model="helpdesk.ticket.type">
+        <field name="name">Change Request</field>
+        <field name="code">change_request</field>
+        <field name="description">Upgrade or modification request</field>
+        <field name="allow_field_work" eval="True"/>
+        <field name="billing_expected" eval="True"/>
+        <field name="approval_required" eval="True"/>
+        <field name="default_priority">1</field>
+    </record>
+    <record id="ticket_type_preventive_maintenance" model="helpdesk.ticket.type">
+        <field name="name">Preventive Maintenance</field>
+        <field name="code">preventive_maintenance</field>
+        <field name="description">Planned servicing</field>
+        <field name="allow_field_work" eval="True"/>
+        <field name="billing_expected" eval="False"/>
+        <field name="approval_required" eval="False"/>
+        <field name="default_priority">0</field>
+    </record>
+    <record id="ticket_type_warranty_claim" model="helpdesk.ticket.type">
+        <field name="name">Warranty Claim</field>
+        <field name="code">warranty_claim</field>
+        <field name="description">Work potentially covered by warranty</field>
+        <field name="allow_field_work" eval="True"/>
+        <field name="billing_expected" eval="False"/>
+        <field name="approval_required" eval="False"/>
+        <field name="default_priority">2</field>
+    </record>
+</odoo>

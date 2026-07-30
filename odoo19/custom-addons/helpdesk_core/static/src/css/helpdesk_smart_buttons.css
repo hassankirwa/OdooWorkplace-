@@ -57,3 +57,87 @@
     min-width: 7.5em !important;
     width: auto !important;
 }
+
+/* Space New button away from breadcrumb / ticket title text on its right */
+.o_control_panel .o_control_panel_main_buttons > .o_form_button_create,
+.o_control_panel .o_control_panel_main_buttons > .o_list_button_add,
+.o_control_panel .o_control_panel_main_buttons > .o-kanban-button-new {
+    margin-right: 3px;
+    padding-right: calc(0.75rem + 3px);
+}
+
+/* Kanban assign affordance: orange = needs assign, green = already assigned */
+.o_kanban_record .o_helpdesk_btn_assign {
+    background-color: #f0ad4e !important;
+    border-color: #ec971f !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+.o_kanban_record .o_helpdesk_btn_assign:hover {
+    background-color: #ec971f !important;
+    border-color: #d58512 !important;
+    color: #fff !important;
+}
+.o_kanban_record .o_helpdesk_btn_assigned {
+    background-color: #5cb85c !important;
+    border-color: #4cae4c !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+.o_kanban_record .o_helpdesk_btn_assigned:hover {
+    background-color: #449d44 !important;
+    border-color: #398439 !important;
+    color: #fff !important;
+}
+
+/* Ticket form header: one row, taller bar, space before the sheet */
+.o_helpdesk_ticket_form .o_form_statusbar,
+.o_form_view.o_helpdesk_ticket_form .o_form_statusbar {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    min-height: 3rem !important;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.o_helpdesk_ticket_form .o_form_statusbar .o_statusbar_buttons,
+.o_form_view.o_helpdesk_ticket_form .o_form_statusbar .o_statusbar_buttons {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    align-content: center !important;
+    gap: 0.45rem !important;
+    row-gap: 0 !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
+}
+
+.o_helpdesk_ticket_form .o_form_statusbar .o_statusbar_buttons > .btn,
+.o_form_view.o_helpdesk_ticket_form .o_form_statusbar .o_statusbar_buttons > .btn {
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    min-height: 2.15rem !important;
+    padding: 0.4rem 0.75rem !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.3 !important;
+}
+
+.o_helpdesk_ticket_form .o_form_statusbar .o_statusbar_status,
+.o_form_view.o_helpdesk_ticket_form .o_form_statusbar .o_statusbar_status {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: flex-end !important;
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
+}
+
+/* Nudge the ticket sheet slightly below the header actions */
+.o_helpdesk_ticket_form .o_form_sheet_bg,
+.o_form_view.o_helpdesk_ticket_form .o_form_sheet_bg {
+    padding-top: 0.35rem !important;
+}

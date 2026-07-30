@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Main lifecycle -->
+    <record id="stage_new" model="helpdesk.ticket.stage">
+        <field name="name">New</field>
+        <field name="sequence">10</field>
+        <field name="legacy_state">new</field>
+        <field name="state_category">new</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_acknowledged" model="helpdesk.ticket.stage">
+        <field name="name">Acknowledged</field>
+        <field name="sequence">15</field>
+        <field name="legacy_state">assigned</field>
+        <field name="state_category">open</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_triage" model="helpdesk.ticket.stage">
+        <field name="name">Triage</field>
+        <field name="sequence">20</field>
+        <field name="legacy_state">assigned</field>
+        <field name="state_category">open</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_in_progress" model="helpdesk.ticket.stage">
+        <field name="name">In Progress</field>
+        <field name="sequence">30</field>
+        <field name="legacy_state">in_progress</field>
+        <field name="state_category">open</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Waiting stages -->
+    <record id="stage_waiting_customer" model="helpdesk.ticket.stage">
+        <field name="name">Waiting for Customer</field>
+        <field name="sequence">40</field>
+        <field name="legacy_state">in_progress</field>
+        <field name="state_category">waiting</field>
+        <field name="pause_sla" eval="True"/>
+        <field name="waiting_reason">customer</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_waiting_vendor" model="helpdesk.ticket.stage">
+        <field name="name">Waiting for Vendor</field>
+        <field name="sequence">45</field>
+        <field name="legacy_state">in_progress</field>
+        <field name="state_category">waiting</field>
+        <field name="pause_sla" eval="True"/>
+        <field name="waiting_reason">vendor</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_waiting_parts" model="helpdesk.ticket.stage">
+        <field name="name">Waiting for Parts</field>
+        <field name="sequence">50</field>
+        <field name="legacy_state">in_progress</field>
+        <field name="state_category">waiting</field>
+        <field name="pause_sla" eval="True"/>
+        <field name="waiting_reason">parts</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_waiting_approval" model="helpdesk.ticket.stage">
+        <field name="name">Waiting for Approval</field>
+        <field name="sequence">55</field>
+        <field name="legacy_state">in_progress</field>
+        <field name="state_category">waiting</field>
+        <field name="pause_sla" eval="True"/>
+        <field name="waiting_reason">approval</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_scheduled_field" model="helpdesk.ticket.stage">
+        <field name="name">Scheduled for Field Visit</field>
+        <field name="sequence">60</field>
+        <field name="legacy_state">in_progress</field>
+        <field name="state_category">waiting</field>
+        <field name="pause_sla" eval="True"/>
+        <field name="waiting_reason">scheduled</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Resolution / close -->
+    <record id="stage_resolved" model="helpdesk.ticket.stage">
+        <field name="name">Resolved</field>
+        <field name="sequence">80</field>
+        <field name="legacy_state">resolved</field>
+        <field name="state_category">resolved</field>
+        <field name="is_resolved" eval="True"/>
+        <field name="fold" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_customer_confirmation" model="helpdesk.ticket.stage">
+        <field name="name">Customer Confirmation</field>
+        <field name="sequence">85</field>
+        <field name="legacy_state">resolved</field>
+        <field name="state_category">resolved</field>
+        <field name="is_resolved" eval="True"/>
+        <field name="pause_sla" eval="True"/>
+        <field name="waiting_reason">customer</field>
+        <field name="fold" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_closed" model="helpdesk.ticket.stage">
+        <field name="name">Closed</field>
+        <field name="sequence">90</field>
+        <field name="legacy_state">closed</field>
+        <field name="state_category">closed</field>
+        <field name="is_closed" eval="True"/>
+        <field name="fold" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Exceptional endings -->
+    <record id="stage_cancelled" model="helpdesk.ticket.stage">
+        <field name="name">Cancelled</field>
+        <field name="sequence">100</field>
+        <field name="legacy_state">cancelled</field>
+        <field name="state_category">cancelled</field>
+        <field name="is_cancelled" eval="True"/>
+        <field name="fold" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_duplicate" model="helpdesk.ticket.stage">
+        <field name="name">Duplicate</field>
+        <field name="sequence">105</field>
+        <field name="legacy_state">cancelled</field>
+        <field name="state_category">cancelled</field>
+        <field name="is_cancelled" eval="True"/>
+        <field name="fold" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_rejected" model="helpdesk.ticket.stage">
+        <field name="name">Rejected</field>
+        <field name="sequence">110</field>
+        <field name="legacy_state">cancelled</field>
+        <field name="state_category">cancelled</field>
+        <field name="is_cancelled" eval="True"/>
+        <field name="fold" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Keep legacy xmlids used by older tests / DBs (inactive) -->
+    <record id="stage_draft" model="helpdesk.ticket.stage">
+        <field name="name">Draft (legacy)</field>
+        <field name="sequence">5</field>
+        <field name="legacy_state">draft</field>
+        <field name="state_category">new</field>
+        <field name="active" eval="False"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_assigned" model="helpdesk.ticket.stage">
+        <field name="name">Assigned (legacy)</field>
+        <field name="sequence">25</field>
+        <field name="legacy_state">assigned</field>
+        <field name="state_category">open</field>
+        <field name="active" eval="False"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="stage_waiting_third_party" model="helpdesk.ticket.stage">
+        <field name="name">Waiting for Third Party (legacy)</field>
+        <field name="sequence">52</field>
+        <field name="legacy_state">in_progress</field>
+        <field name="state_category">waiting</field>
+        <field name="pause_sla" eval="True"/>
+        <field name="waiting_reason">third_party</field>
+        <field name="active" eval="False"/>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

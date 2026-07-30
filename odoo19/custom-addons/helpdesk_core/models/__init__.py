@@ -6,5 +6,7 @@ from . import helpdesk_asset
 from . import helpdesk_ticket
 from . import helpdesk_ticket_type
 from . import helpdesk_ticket_intake
+from . import helpdesk_ticket_assign
+from . import helpdesk_ticket_stage_change
 from . import helpdesk_ticket_message
 from . import res_partner

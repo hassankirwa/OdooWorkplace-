@@ -1,6 +1,6 @@
 {
     "name": "Helpdesk Knowledge Extensions",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Helpdesk",
     "summary": "Article review lifecycle, targeting, suggestions, and Help Center polish",
     "author": "Hassan Kirwa",

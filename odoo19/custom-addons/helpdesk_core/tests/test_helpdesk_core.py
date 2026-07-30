@@ -179,3 +179,34 @@ class TestHelpdeskCore(TransactionCase):
         self.assertEqual(legacy.mail_message_id.model, "helpdesk.ticket")
         self.assertEqual(legacy.mail_message_id.res_id, self.ticket_a.id)
         self.assertEqual(legacy.mail_message_id.subtype_id, self.env.ref("mail.mt_note"))
+
+    def test_stage_write_skips_vendor_transition_matrix(self):
+        """Kanban/statusbar stage jumps must not hit vendor state ValidationError."""
+        resolved = self.env.ref("helpdesk_core.stage_resolved")
+        # new -> resolved is illegal in the vendor matrix; stage-driven write must work.
+        self.ticket_a.write({"stage_id": resolved.id})
+        self.assertEqual(self.ticket_a.state, "resolved")
+        self.assertEqual(self.ticket_a.stage_id, resolved)
+
+    def test_assign_wizard_limits_to_team_members(self):
+        outsider = new_test_user(
+            self.env,
+            login="helpdesk-outsider",
+            groups="support_helpdesk_ticket.group_helpdesk_agent",
+            company_id=self.company_a.id,
+        )
+        wizard = (
+            self.env["helpdesk.ticket.assign.wizard"]
+            .with_user(self.agent_a)
+            .create(
+                {
+                    "ticket_id": self.ticket_a.id,
+                    "user_id": self.agent_a.id,
+                }
+            )
+        )
+        self.assertIn(self.agent_a, wizard.assignable_user_ids)
+        self.assertNotIn(outsider, wizard.assignable_user_ids)
+        wizard.action_assign()
+        self.assertEqual(self.ticket_a.user_id, self.agent_a)
+        self.assertIn(self.ticket_a.state, ("assigned", "new", "in_progress"))

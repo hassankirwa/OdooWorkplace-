@@ -1,6 +1,6 @@
 {
     "name": "Helpdesk After-Sales",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Helpdesk",
     "summary": "Customer assets, warranties, returns, and repair links",
     "author": "Hassan Kirwa",

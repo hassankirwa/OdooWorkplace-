@@ -1,6 +1,10 @@
 # Runtime / local-only
 **/.venv/
 **/data/
+# Keep Odoo helpdesk module XML data versioned (not runtime filestore)
+!odoo19/custom-addons/helpdesk_*/
+!odoo19/custom-addons/helpdesk_*/data/
+!odoo19/custom-addons/helpdesk_*/data/**
 **/logs/
 **/backups/
 **/*.pid
@@ -23,8 +27,8 @@ Thumbs.db
 
 # Secrets
 **/config/odoo.conf
-**/*DEMO_USERS.md
-**/TECHSERVE_DEMO_USERS.md
+# Demo credential docs are intentionally versioned for local TechServe demos.
+# Do not reuse these passwords outside demo databases.
 **/.env
 **/*.pem
 **/*.key

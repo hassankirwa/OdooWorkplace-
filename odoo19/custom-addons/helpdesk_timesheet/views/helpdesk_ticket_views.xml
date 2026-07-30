@@ -9,6 +9,14 @@
             <xpath expr="//header" position="inside">
                 <button name="action_start_timer" string="Start Timer" type="object" class="oe_highlight" invisible="active_timer_id"/>
                 <button name="action_stop_timer" string="Stop Timer" type="object" class="btn-secondary" invisible="not active_timer_id"/>
+                <button name="action_create_sale_order" string="Create Sale Order" type="object"
+                        class="btn-secondary"
+                        invisible="sale_order_id"
+                        groups="helpdesk_core.group_helpdesk_billing,support_helpdesk_ticket.group_helpdesk_manager"/>
+                <button name="action_create_invoice" string="Create Invoice" type="object"
+                        class="oe_highlight"
+                        invisible="not sale_order_id"
+                        groups="helpdesk_core.group_helpdesk_billing,support_helpdesk_ticket.group_helpdesk_manager"/>
                 <field name="active_timer_id" invisible="1"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
@@ -20,6 +28,16 @@
                 </button>
                 <button name="action_create_task" type="object" class="oe_stat_button" icon="fa-plus" invisible="task_id">
                     <span class="o_stat_text">Create Task</span>
+                </button>
+                <button name="action_view_sale_order" type="object" class="oe_stat_button" icon="fa-usd"
+                        invisible="not sale_order_id"
+                        groups="helpdesk_core.group_helpdesk_billing,support_helpdesk_ticket.group_helpdesk_manager">
+                    <field name="sale_order_count" widget="statinfo" string="Sales"/>
+                </button>
+                <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                        invisible="invoice_count == 0"
+                        groups="helpdesk_core.group_helpdesk_billing,support_helpdesk_ticket.group_helpdesk_manager">
+                    <field name="invoice_count" widget="statinfo" string="Invoices"/>
                 </button>
             </xpath>
             <xpath expr="//notebook" position="inside">
